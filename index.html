@@ -1188,16 +1188,20 @@
 
     let lastUniverseSwitch = -1e9;
     const UNIVERSE_HOLD_MS = 1500; // basılı tuttukça kaç ms'de bir yeni evrene geçilsin
+    const UNIVERSE_FADE_MS = 1400; // bir evrenden diğerine geçişin süresi (ekran hızından bağımsız)
+    let bgFadeStart = 0;
+    const smooth = (k) => k * k * k * (k * (k * 6 - 15) + 10); // yavaş başla, yavaş bitir
     function drawBackground(t) {
       stepSpareJob();
-      // Warp başlayınca yeni evrene geç; basılı tutmaya devam ettikçe her ~1 sn'de bir sonrakine geç
+      // Warp başlayınca yeni evrene geç; basılı tutmaya devam ettikçe her ~1.5 sn'de bir sonrakine geç
       if (isWarping && bgSpare && !bgNext && (!wasWarping || t - lastUniverseSwitch >= UNIVERSE_HOLD_MS)) {
-        bgNext = bgSpare; bgSpare = null; bgFade = 0; lastUniverseSwitch = t;
+        bgNext = bgSpare; bgSpare = null; bgFade = 0; bgFadeStart = t; lastUniverseSwitch = t;
       }
       wasWarping = isWarping;
       if (bgNext) {
-        bgFade += isWarping ? 0.022 : 0.025;
-        if (bgFade >= 1) { bgLayer = bgNext; currentUniverse = bgLayer.universe; bgNext = null; bgFade = 0; prepareSpareLayer(); }
+        const k = Math.min(1, Math.max(0, (t - bgFadeStart) / UNIVERSE_FADE_MS));
+        bgFade = smooth(k);
+        if (k >= 1) { bgLayer = bgNext; currentUniverse = bgLayer.universe; bgNext = null; bgFade = 0; prepareSpareLayer(); }
       }
 
       const pad = bgLayer.pad;
@@ -1216,8 +1220,10 @@
 
       // Warp'ta abartmadan hafif loş; gidilen evrenin koyu tonuna bürünür
       if (bhDive > 0.01) {
-        const tb = UNIVERSES[bgNext ? bgNext.universe : currentUniverse].base;
-        ctx.fillStyle = `rgba(${tb[0] + 2},${tb[1]},${tb[2]},${0.34 * bhDive})`;
+        // ton da iki evren arasında yavaşça karışsın (birden değişmesin)
+        const ta = UNIVERSES[currentUniverse].base, tn = bgNext ? UNIVERSES[bgNext.universe].base : ta;
+        const mix = (i) => Math.round(ta[i] + (tn[i] - ta[i]) * bgFade);
+        ctx.fillStyle = `rgba(${mix(0) + 2},${mix(1)},${mix(2)},${0.34 * bhDive})`;
         ctx.fillRect(0, 0, width, height);
       }
     }
