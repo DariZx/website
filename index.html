@@ -85,7 +85,45 @@
       -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
               mask-image: linear-gradient(to bottom, #000 0%, #000 45%, transparent 100%);
     }
-    .hero-name-font { font-family: 'Sarala', sans-serif; font-weight: 700; font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.15; }
+    .hero-name-font { font-family: 'Sarala', sans-serif; font-weight: 700; font-size: clamp(3rem, 7vw, 5.2rem); line-height: 1.15; filter: drop-shadow(0 6px 28px rgba(0,0,0,.9)); }
+    #hero p { position: relative; text-shadow: 0 2px 16px rgba(0,0,0,.95), 0 0 4px rgba(0,0,0,.8); }
+    #hero p::before {
+      content: ''; position: absolute; inset: -22px -60px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(4,5,6,.62) 0%, rgba(4,5,6,.4) 45%, rgba(4,5,6,0) 72%);
+    }
+
+    /* SOL DİKEY İSİM (DariZx <-> Mustafa Durmuş) */
+    .side-alias { background: transparent; border: 0; padding: 10px 4px; outline: none; transition: color .3s ease, letter-spacing .5s cubic-bezier(.16,1,.3,1), text-shadow .3s ease; }
+    .side-alias:hover, .side-alias:focus-visible { color: #ff6363; text-shadow: 0 0 12px rgba(255,99,99,.55); }
+    /* ⇄ simgesi: boştayken nefes alır, üstüne gelince oklar zıt yönlere kayar, tıklayınca takla atar */
+    .side-alias .swap-ico {
+      display: inline-block; width: 14px; height: 14px; margin-bottom: 12px; opacity: .5;
+      transition: opacity .3s ease, filter .3s ease;
+      animation: swapIdle 2.8s ease-in-out infinite;
+    }
+    .side-alias .swap-ico svg { width: 100%; height: 100%; overflow: visible; display: block; }
+    .side-alias .swap-ico .arr { transform-box: fill-box; transform-origin: center; }
+    .side-alias:hover .swap-ico, .side-alias:focus-visible .swap-ico { opacity: 1; animation: none; filter: drop-shadow(0 0 5px rgba(255,99,99,.75)); }
+    .side-alias:hover .swap-ico .arr-a { animation: arrA .9s cubic-bezier(.45,0,.55,1) infinite; }
+    .side-alias:hover .swap-ico .arr-b { animation: arrB .9s cubic-bezier(.45,0,.55,1) infinite; }
+    .side-alias .swap-ico.is-flipping { animation: swapFlip .75s cubic-bezier(.16,1,.3,1); opacity: 1; }
+    @keyframes swapIdle { 0%, 100% { opacity: .4; transform: scale(1); } 50% { opacity: .85; transform: scale(1.08); } }
+    @keyframes arrA { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-3px); } }
+    @keyframes arrB { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(3px); } }
+    @keyframes swapFlip {
+      0%   { transform: rotate(0deg) scale(1); }
+      45%  { transform: rotate(220deg) scale(1.4); filter: drop-shadow(0 0 8px rgba(255,99,99,.95)); }
+      100% { transform: rotate(360deg) scale(1); }
+    }
+    .side-alias { transition: color .3s ease, opacity .4s ease, text-shadow .3s ease; }
+    .side-alias.side-away { opacity: 0; pointer-events: none; }
+    .name-swapping { animation: nameGlitch .7s steps(2, end); }
+    @keyframes nameGlitch {
+      0%, 100% { text-shadow: none; }
+      20% { text-shadow: -2px 0 rgba(255,99,99,.8), 2px 0 rgba(99,161,255,.8); }
+      45% { text-shadow: 2px 0 rgba(255,99,99,.8), -2px 0 rgba(99,161,255,.8); }
+      70% { text-shadow: -1px 0 rgba(255,99,99,.6), 1px 0 rgba(99,161,255,.6); }
+    }
     .hero-badge-glass {
       position: relative; overflow: hidden; isolation: isolate; border-radius: 9999px; background-color: #07080a;
       box-shadow: inset 0 0 0 1px #2f3031;
@@ -463,9 +501,9 @@
 
   <canvas id="spaceCanvas"></canvas>
 
-  <div class="fixed left-6 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] font-mono text-[11px] tracking-[0.4em] text-smoke z-40 hidden xl:block hover:text-coral transition-colors duration-300">
-    DARIZX
-  </div>
+  <button id="aliasToggle" type="button" title="DariZx ⇄ Mustafa Durmuş" aria-label="İsmi değiştir / Swap name" class="side-alias fixed left-3 xl:left-6 top-1/2 -translate-y-1/2 rotate-180 [writing-mode:vertical-rl] font-mono text-[11px] tracking-[0.4em] text-smoke z-40 hidden lg:block">
+    <span class="swap-ico" id="swapIco" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><g class="arr arr-a"><line x1="8" y1="20" x2="8" y2="4"/><polyline points="4 8 8 4 12 8"/></g><g class="arr arr-b"><line x1="16" y1="4" x2="16" y2="20"/><polyline points="12 16 16 20 20 16"/></g></svg></span><span id="sideName">DARIZX</span>
+  </button>
 
   <!-- ÜST ÇUBUK -->
   <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4 flex justify-center">
@@ -537,8 +575,8 @@
   <section id="hero" class="relative min-h-screen flex flex-col items-center justify-center pt-24 pb-16 px-4 z-10 hero-gradient-wash">
     <div id="shakeWrapper" class="w-full max-w-4xl text-center space-y-6">
 
-      <h1 class="hero-name-font text-white mb-2 pb-2">
-        Mustafa <span class="color-slide-text">Durmuş</span>
+      <h1 id="heroName" class="hero-name-font text-white mb-2 pb-2">
+<span id="heroNameA">Mustafa </span><span id="heroNameB" class="color-slide-text">Durmuş</span>
       </h1>
 
       <p class="text-ash text-base md:text-lg max-w-xl mx-auto font-normal leading-relaxed mt-4" data-i18n="heroSubtitle">
@@ -997,19 +1035,464 @@
     let width, height, particles = [];
     let mouse = { x: null, y: null, radius: isMobileDevice ? 80 : 120 };
     let isWarping = false, warpSpeed = 0;
+    let DPR = 1;
+
+    /* ===================== UZAY ARKA PLANI (BULUTSU + YILDIZLAR) ===================== */
+    const TAU = Math.PI * 2;
+    let bgLayer = null, twinkles = [], shooting = null, nextShootAt = 0;
+    let par = { x: 0, y: 0, tx: 0, ty: 0 };   // fare paralaksı
+    function rand(a, b) { return a + Math.random() * (b - a); }
+    function gauss() { return (Math.random() + Math.random() + Math.random() - 1.5) / 1.5; }
+
+    /* ===== EVRENLER: her warp seni farklı renkte bir evrene götürür ===== */
+    // base: uzayın koyu taban tonu, neb: bulutsu renkleri, stars: renkli yıldız tonları
+    const UNIVERSES = [
+      { name: 'Mercan',    base: [12, 8, 9],   neb: [[255, 99, 99], [99, 161, 255], [150, 90, 220]],  stars: ['255,190,190', '190,210,255'] },
+      { name: 'Zümrüt',    base: [6, 11, 10],  neb: [[52, 211, 153], [40, 170, 210], [70, 90, 210]],  stars: ['180,255,225', '170,215,255'] },
+      { name: 'Ametist',   base: [10, 7, 13],  neb: [[170, 90, 255], [235, 80, 180], [80, 70, 220]],  stars: ['225,190,255', '255,185,230'] },
+      { name: 'Okyanus',   base: [5, 9, 13],   neb: [[60, 190, 255], [70, 110, 255], [40, 200, 170]], stars: ['175,225,255', '170,255,235'] },
+      { name: 'Altın',     base: [12, 9, 6],   neb: [[255, 170, 70], [255, 95, 70], [150, 60, 140]],  stars: ['255,220,170', '255,190,160'] },
+      { name: 'Buz',       base: [8, 10, 13],  neb: [[150, 200, 255], [175, 155, 255], [110, 230, 255]], stars: ['215,235,255', '220,210,255'] },
+      { name: 'Kızıl Dev', base: [13, 6, 7],   neb: [[255, 60, 80], [210, 50, 160], [255, 130, 60]],  stars: ['255,180,170', '255,200,160'] },
+    ];
+    let currentUniverse = 0, firstBuild = true;
+
+    // Karışık sıra: tüm evrenler görülmeden aynısı tekrar gelmez
+    let universeBag = [], lastPicked = 0;
+    function pickNextUniverse() {
+      if (!universeBag.length) {
+        universeBag = UNIVERSES.map((_, i) => i).filter(i => i !== lastPicked);
+        for (let i = universeBag.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [universeBag[i], universeBag[j]] = [universeBag[j], universeBag[i]];
+        }
+      }
+      lastPicked = universeBag.pop();
+      return lastPicked;
+    }
+    function twinkleColor(u) {
+      const t = Math.random(), st = UNIVERSES[u].stars;
+      return t < 0.65 ? '255,255,255' : t < 0.85 ? st[0] : st[1];
+    }
+
+    // Warp'ta evren değişsin diye: hazırda bekleyen yedek katman + yumuşak geçiş
+    let bgSpare = null, bgNext = null, bgFade = 0, wasWarping = false;
+
+    function buildBackground() {
+      bgLayer = makeBackgroundLayer(currentUniverse, firstBuild);
+      firstBuild = false;
+      bgNext = null; bgSpare = null; spareJob = null; bgFade = 0;
+      prepareSpareLayer();
+    }
+
+    let spareJob = null;
+    function prepareSpareLayer() {
+      if (!bgSpare && !spareJob) spareJob = backgroundBuilder(pickNextUniverse(), false);
+    }
+    // Her karede en fazla ~4 ms ayırarak sıradaki evreni hazırla
+    function stepSpareJob() {
+      if (!spareJob) return;
+      const t0 = performance.now();
+      while (performance.now() - t0 < 4) {
+        const r = spareJob.next();
+        if (r.done) { bgSpare = r.value; spareJob = null; break; }
+      }
+    }
+
+    // Senkron sürüm (ilk açılış / pencere boyutu değişince)
+    function makeBackgroundLayer(u, keepLayout) {
+      const job = backgroundBuilder(u, keepLayout);
+      let r; do { r = job.next(); } while (!r.done);
+      return r.value;
+    }
+
+    // Parça parça çalışan sürüm: her karede birkaç ms çizer, böylece warp sırasında takılma olmaz
+    function* backgroundBuilder(u, keepLayout) {
+      const pal = UNIVERSES[u];
+      const pad = 80; // paralaks kayması için taşma payı
+      const bw = width + pad * 2, bh = height + pad * 2;
+      const layer = document.createElement('canvas');
+      layer.width = bw * DPR; layer.height = bh * DPR;
+      layer.pad = pad;
+      layer.universe = u;
+      const b = layer.getContext('2d');
+      b.scale(DPR, DPR);
+
+      // Derin uzay tabanı (evrenin kendi koyu tonu)
+      const base = b.createRadialGradient(bw / 2, bh * 0.45, 0, bw / 2, bh * 0.45, Math.hypot(bw, bh) / 2);
+      base.addColorStop(0, `rgb(${pal.base[0]},${pal.base[1]},${pal.base[2]})`);
+      base.addColorStop(0.5, '#07070a');
+      base.addColorStop(1, '#030405');
+      b.fillStyle = base; b.fillRect(0, 0, bw, bh);
+      yield;
+
+      // Bulutsu lekeleri — ilk açılışta sitenin klasik düzeni, sonra her evrende farklı yerleşim
+      b.globalCompositeOperation = 'lighter';
+      const m = Math.max(bw, bh);
+      const N = pal.neb;
+      let blobs;
+      if (keepLayout) {
+        blobs = [
+          { x: 0.50, y: 0.42, r: 0.55, c: N[0], a: 0.07 },
+          { x: 0.82, y: 0.16, r: 0.45, c: N[1], a: 0.055 },
+          { x: 0.14, y: 0.84, r: 0.50, c: N[2], a: 0.045 },
+          { x: 0.20, y: 0.22, r: 0.32, c: N[0], a: 0.035 },
+          { x: 0.86, y: 0.80, r: 0.35, c: N[1], a: 0.03 },
+        ];
+      } else {
+        const flip = Math.random() < 0.5; // aynalanmış yerleşim
+        const fx = (x) => flip ? 1 - x : x;
+        blobs = [
+          { x: fx(rand(0.38, 0.62)), y: rand(0.30, 0.52), r: 0.55, c: N[0], a: 0.07 },
+          { x: fx(rand(0.66, 0.92)), y: rand(0.06, 0.35), r: 0.45, c: N[1], a: 0.055 },
+          { x: fx(rand(0.06, 0.32)), y: rand(0.65, 0.94), r: 0.50, c: N[2], a: 0.045 },
+          { x: fx(rand(0.08, 0.36)), y: rand(0.08, 0.36), r: 0.32, c: N[Math.random() < 0.5 ? 0 : 2], a: 0.035 },
+          { x: fx(rand(0.66, 0.94)), y: rand(0.64, 0.94), r: 0.35, c: N[1], a: 0.03 },
+        ];
+      }
+      for (const bl of blobs) {
+        for (let i = 0; i < 7; i++) {
+          const x = (bl.x + gauss() * 0.08) * bw, y = (bl.y + gauss() * 0.08) * bh;
+          const r = bl.r * m * rand(0.35, 0.7);
+          const g = b.createRadialGradient(x, y, 0, x, y, r);
+          g.addColorStop(0, `rgba(${bl.c[0]},${bl.c[1]},${bl.c[2]},${bl.a})`);
+          g.addColorStop(0.5, `rgba(${bl.c[0]},${bl.c[1]},${bl.c[2]},${bl.a * 0.35})`);
+          g.addColorStop(1, `rgba(${bl.c[0]},${bl.c[1]},${bl.c[2]},0)`);
+          b.fillStyle = g; b.beginPath(); b.arc(x, y, r, 0, TAU); b.fill();
+          yield;
+        }
+      }
+
+      // Samanyolu benzeri çapraz yıldız kuşağı + dağınık sönük yıldızlar
+      const count = isMobileDevice ? 700 : 1800;
+      const bandUp = keepLayout ? true : Math.random() < 0.5;      // kuşağın yönü
+      const bandTilt = keepLayout ? 0.7 : rand(0.45, 0.8);          // kuşağın eğimi
+      for (let i = 0; i < count; i++) {
+        let x, y;
+        if (i % 3 === 0) {
+          const t = Math.random();
+          x = t * bw + gauss() * 60;
+          const by = bandUp ? (0.5 + bandTilt / 2) - t * bandTilt : (0.5 - bandTilt / 2) + t * bandTilt;
+          y = by * bh + gauss() * bh * 0.12;
+        } else { x = Math.random() * bw; y = Math.random() * bh; }
+        const s = Math.random() < 0.94 ? rand(0.25, 0.8) : rand(0.8, 1.4);
+        const tint = Math.random();
+        const col = tint < 0.7 ? '255,255,255' : tint < 0.85 ? pal.stars[0] : pal.stars[1];
+        b.fillStyle = `rgba(${col},${rand(0.12, 0.6)})`;
+        b.beginPath(); b.arc(x, y, s, 0, TAU); b.fill();
+        if (i % 250 === 249) yield;
+      }
+      b.globalCompositeOperation = 'source-over';
+      return layer;
+    }
+
+    let lastUniverseSwitch = -1e9;
+    const UNIVERSE_HOLD_MS = 1500; // basılı tuttukça kaç ms'de bir yeni evrene geçilsin
+    function drawBackground(t) {
+      stepSpareJob();
+      // Warp başlayınca yeni evrene geç; basılı tutmaya devam ettikçe her ~1 sn'de bir sonrakine geç
+      if (isWarping && bgSpare && !bgNext && (!wasWarping || t - lastUniverseSwitch >= UNIVERSE_HOLD_MS)) {
+        bgNext = bgSpare; bgSpare = null; bgFade = 0; lastUniverseSwitch = t;
+      }
+      wasWarping = isWarping;
+      if (bgNext) {
+        bgFade += isWarping ? 0.022 : 0.025;
+        if (bgFade >= 1) { bgLayer = bgNext; currentUniverse = bgLayer.universe; bgNext = null; bgFade = 0; prepareSpareLayer(); }
+      }
+
+      const pad = bgLayer.pad;
+      const scrollShift = Math.min(pad * 0.9, window.scrollY * 0.02); // aşağı inince uzay çok yavaş kayar
+      // Warp'ta uzay karadeliğe doğru hafifçe yaklaşır
+      const z = 1 + bhDive * 0.07;
+      const x0 = -pad + par.x * 14, y0 = -pad + par.y * 14 - scrollShift;
+      const dx = bhCX + (x0 - bhCX) * z, dy = bhCY + (y0 - bhCY) * z;
+      const dw = (width + pad * 2) * z, dh = (height + pad * 2) * z;
+      ctx.drawImage(bgLayer, dx, dy, dw, dh);
+      if (bgNext) {
+        ctx.globalAlpha = bgFade;
+        ctx.drawImage(bgNext, dx, dy, dw, dh);
+        ctx.globalAlpha = 1;
+      }
+
+      // Warp'ta abartmadan hafif loş; gidilen evrenin koyu tonuna bürünür
+      if (bhDive > 0.01) {
+        const tb = UNIVERSES[bgNext ? bgNext.universe : currentUniverse].base;
+        ctx.fillStyle = `rgba(${tb[0] + 2},${tb[1]},${tb[2]},${0.34 * bhDive})`;
+        ctx.fillRect(0, 0, width, height);
+      }
+    }
+
+    function initTwinkles() {
+      twinkles = [];
+      const n = isMobileDevice ? 70 : 170;
+      for (let i = 0; i < n; i++) {
+        twinkles.push({
+          x: Math.random() * width, y: Math.random() * height,
+          s: Math.random() < 0.9 ? rand(0.5, 1.2) : rand(1.3, 2.1),
+          a: rand(0.35, 0.95), ph: Math.random() * TAU, sp: rand(0.6, 2.2),
+          col: twinkleColor(currentUniverse),
+          depth: rand(0.3, 1), fade: 1,
+        });
+      }
+    }
+
+    function drawTwinkles(t) {
+      const dim = 1 - Math.min(1, warpSpeed / 28) * 0.25;
+      const sy = window.scrollY * 0.06;
+      const warpOn = warpSpeed > 2.5;
+      for (const s of twinkles) {
+        let x = s.x + par.x * 30 * s.depth;
+        let y = s.y - sy * s.depth + par.y * 30 * s.depth;
+        let streak = 0, ux = 0, uy = 0;
+
+        // Warp: yıldızlar karadelikten dışarı doğru akar, ekrandan çıkan yeni bir yerde doğar
+        if (warpOn) {
+          const ddx = x - bhCX, ddy = y - bhCY, dist = Math.hypot(ddx, ddy) || 1;
+          ux = ddx / dist; uy = ddy / dist;
+          const v = (0.6 + warpSpeed * 0.12 + dist * 0.012) * (0.4 + s.depth) * Math.max(0.2, bhDive);
+          s.x += ux * v; s.y += uy * v; x += ux * v; y += uy * v;
+          streak = v * 2.2;
+          // Ekrandan çıkan yıldız hemen yeni yerde doğar (sarma koduna kalırsa üst/alt kenarda zıplıyordu)
+          if (x < 0 || x > width || y < 0 || y >= height) {
+            // Karadeliğin etrafında, ekranın içinde kalan rastgele bir nokta seç
+            for (let k = 0; k < 6; k++) {
+              const ang = Math.random() * TAU, r = bhCurrentR * 1.4 + Math.random() * Math.min(width, height) * 0.45;
+              x = bhCX + Math.cos(ang) * r; y = bhCY + Math.sin(ang) * r;
+              if (x > 5 && x < width - 5 && y > 5 && y < height - 5) break;
+            }
+            x = Math.min(width - 5, Math.max(5, x)); y = Math.min(height - 5, Math.max(5, y));
+            s.x = x - par.x * 30 * s.depth; s.y = y + sy * s.depth - par.y * 30 * s.depth;
+            s.fade = 0; streak = 0;
+            s.col = twinkleColor(bgNext ? bgNext.universe : currentUniverse); // yeni evrenin yıldız renkleri
+          }
+        }
+        // Kaydırınca yıldızlar sarılarak döner (derinlik hissi)
+        while (y < 0) { s.y += height; y += height; }
+        while (y >= height) { s.y -= height; y -= height; }
+        if (s.fade < 1) s.fade = Math.min(1, s.fade + 0.04);
+
+        const hx = x - bhCX, hy = y - bhCY, hr = bhCurrentR * 1.1;
+        if (hx * hx + hy * hy < hr * hr) continue; // karadeliğin arkasında kalanlar
+        const a = s.a * (0.55 + 0.45 * Math.sin(t * 0.001 * s.sp + s.ph)) * dim * s.fade;
+        if (streak > 1.5) {
+          ctx.strokeStyle = `rgba(${s.col},${a * 0.8})`; ctx.lineWidth = s.s * 1.1; ctx.lineCap = 'round';
+          ctx.beginPath(); ctx.moveTo(x - ux * streak, y - uy * streak); ctx.lineTo(x, y); ctx.stroke();
+          continue;
+        }
+        if (s.s > 1.3) {
+          const g = ctx.createRadialGradient(x, y, 0, x, y, s.s * 5);
+          g.addColorStop(0, `rgba(${s.col},${a * 0.35})`);
+          g.addColorStop(1, `rgba(${s.col},0)`);
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, s.s * 5, 0, TAU); ctx.fill();
+          ctx.strokeStyle = `rgba(${s.col},${a * 0.35})`; ctx.lineWidth = 0.6;
+          ctx.beginPath(); ctx.moveTo(x - s.s * 6, y); ctx.lineTo(x + s.s * 6, y);
+          ctx.moveTo(x, y - s.s * 6); ctx.lineTo(x, y + s.s * 6); ctx.stroke();
+        }
+        ctx.fillStyle = `rgba(${s.col},${a})`;
+        ctx.beginPath(); ctx.arc(x, y, s.s, 0, TAU); ctx.fill();
+      }
+    }
+
+    function updateShooting(t) {
+      if (!shooting && t > nextShootAt && warpSpeed < 2) {
+        const fromLeft = Math.random() < 0.5;
+        const ang = fromLeft ? rand(0.15, 0.45) : Math.PI - rand(0.15, 0.45);
+        shooting = { x: fromLeft ? rand(-50, width * 0.4) : rand(width * 0.6, width + 50), y: rand(-30, height * 0.35), ang, v: rand(9, 15), life: 0, max: rand(55, 85) };
+        nextShootAt = t + rand(3500, 8000);
+      }
+      if (!shooting) return;
+      const s = shooting;
+      s.x += Math.cos(s.ang) * s.v; s.y += Math.sin(s.ang) * s.v; s.life++;
+      const k = Math.sin(Math.min(1, s.life / s.max) * Math.PI);
+      const tail = 140;
+      const tx = s.x - Math.cos(s.ang) * tail, ty = s.y - Math.sin(s.ang) * tail;
+      const g = ctx.createLinearGradient(s.x, s.y, tx, ty);
+      g.addColorStop(0, `rgba(255,235,230,${0.9 * k})`);
+      g.addColorStop(0.3, `rgba(255,99,99,${0.45 * k})`);
+      g.addColorStop(1, 'rgba(255,99,99,0)');
+      ctx.strokeStyle = g; ctx.lineWidth = 1.6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(s.x, s.y); ctx.lineTo(tx, ty); ctx.stroke();
+      if (s.life >= s.max) shooting = null;
+    }
+
+    /* ===================== KARADELİK ===================== */
+    const BH_TILT = 0.22;      // diskin eğikliği (ne kadar yassı görünsün)
+    const BH_ROT = -0.12;      // tüm karadeliğin ekrandaki hafif açısı
+    const BH_Y = 0.41;         // karadeliğin dikey konumu (ekran yüksekliğine oran)
+    let bhR = 80, bhDive = 0, bhCurrentR = 80, bhCX = 0, bhCY = 0, bhClumps = [], bhLens = [], bhTime = 0;
+    const DISK_IN = 1.42, DISK_OUT = 3.95; // diskin iç / dış yarıçapı (olay ufku = 1)
+
+    function initBlackHole() {
+      const m = Math.min(width, height);
+      bhR = isMobileDevice ? m * 0.12 : m * 0.095;
+      bhClumps = []; bhLens = [];
+      const n = isMobileDevice ? 80 : 170;
+      for (let i = 0; i < n; i++) {
+        const r = 1.45 + Math.pow(Math.random(), 1.4) * 2.5;
+        bhClumps.push({ r, a: Math.random() * TAU, len: 0.2 + Math.random() * 0.9, w: 0.5 + Math.random() * 1.8, alpha: 0.12 + Math.random() * 0.45, hot: r < 2.1 });
+      }
+      const nl = isMobileDevice ? 24 : 46;
+      for (let i = 0; i < nl; i++) {
+        bhLens.push({ r: 1.06 + Math.random() * 0.4, a: Math.random() * TAU, len: 0.3 + Math.random() * 1.2, w: 0.4 + Math.random() * 1.2, alpha: 0.1 + Math.random() * 0.4 });
+      }
+    }
+
+    function updateBlackHole() {
+      // bhDive = warp yoğunluğu (0: boşta, 1: tam warp). Karadelik yerinde kalır, sadece hızlanır.
+      if (isWarping) bhDive += (1 - bhDive) * 0.04; else bhDive += (0 - bhDive) * 0.03;
+      if (bhDive < 0.0005) bhDive = 0;
+      const spin = 0.006 * (1 + bhDive * 11);
+      const inflow = 0.0011 * (1 + bhDive * 5);
+      for (const c of bhClumps) {
+        c.a -= spin * 3 * Math.pow(c.r, -1.5);
+        // Madde sarmal çizerek yavaşça içeri akar; içeri düşen dışarıda yeniden doğar
+        c.r -= inflow / Math.sqrt(c.r);
+        if (c.r < DISK_IN) { c.r = DISK_OUT - Math.random() * 0.3; c.a = Math.random() * TAU; }
+      }
+      for (const l of bhLens) l.a -= spin * 2.2;
+    }
+
+    function diskRingPath(inner, outer) {
+      ctx.beginPath();
+      ctx.arc(0, 0, outer, 0, TAU);
+      ctx.arc(0, 0, inner, 0, TAU, true);
+    }
+
+    function drawDiskHalf(R, tilt, front) {
+      ctx.save();
+      const big = R * 12;
+      ctx.beginPath();
+      if (front) ctx.rect(-big, 0, big * 2, big); else ctx.rect(-big, -big, big * 2, big);
+      ctx.clip();
+      ctx.globalCompositeOperation = 'lighter';
+
+      // Taban disk ışığı
+      ctx.save();
+      ctx.scale(1, tilt);
+      const g = ctx.createRadialGradient(0, 0, R * 1.35, 0, 0, R * 4.1);
+      g.addColorStop(0, 'rgba(255,225,220,0)');
+      g.addColorStop(0.04, 'rgba(255,215,210,0.85)');
+      g.addColorStop(0.16, 'rgba(255,120,115,0.6)');
+      g.addColorStop(0.45, 'rgba(255,99,99,0.22)');
+      g.addColorStop(1, 'rgba(120,40,45,0)');
+      ctx.fillStyle = g;
+      diskRingPath(R * 1.35, R * 4.1); ctx.fill();
+      // Doppler parlaması: bize yaklaşan sol taraf daha parlak
+      const d = ctx.createLinearGradient(-R * 4, 0, R * 4, 0);
+      d.addColorStop(0, 'rgba(255,170,160,0.18)');
+      d.addColorStop(0.5, 'rgba(255,99,99,0)');
+      d.addColorStop(1, 'rgba(0,0,0,0)');
+      ctx.fillStyle = d;
+      diskRingPath(R * 1.35, R * 4.1); ctx.fill();
+      ctx.restore();
+
+      // Dönen gaz şeritleri
+      ctx.lineCap = 'round';
+      const k = R / 80;
+      for (const c of bhClumps) {
+        const dop = 1 - 0.6 * Math.cos(c.a + c.len / 2);
+        // kenarlarda yumuşakça belirip kaybolsun
+        const edge = Math.min(1, (c.r - DISK_IN) / 0.25) * Math.min(1, (DISK_OUT - c.r) / 0.6);
+        const a = Math.min(1, c.alpha * dop * 0.7 * Math.max(0, edge) * (c.r < 2.1 ? 1.25 : 1));
+        // içe yaklaştıkça ısınır: mercan -> açık pembe/beyaz
+        const heat = Math.max(0, Math.min(1, (2.6 - c.r) / 1.1));
+        ctx.strokeStyle = `rgba(255,${Math.round(99 + heat * 125)},${Math.round(99 + heat * 120)},${a})`;
+        ctx.lineWidth = c.w * k;
+        ctx.beginPath();
+        ctx.ellipse(0, 0, c.r * R, c.r * R * tilt, 0, c.a, c.a + c.len);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function drawBlackHole() {
+      const scrollK = Math.min(1, window.scrollY / (height * 1.1));
+      const scrollFade = 1 - scrollK * 0.75;
+      const alpha = scrollFade + (1 - scrollFade) * bhDive;
+      const R = bhR;
+      const tilt = BH_TILT;
+      bhCurrentR = R;
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+      bhCX = width / 2 + par.x * 6;
+      bhCY = height * BH_Y - scrollK * height * 0.06 + par.y * 6; // kaydırınca hafifçe yukarı süzülür
+      ctx.translate(bhCX, bhCY);
+      ctx.rotate(BH_ROT);
+
+      // 1) Dış hale (warp sırasında biraz daha parlar)
+      const glow = ctx.createRadialGradient(0, 0, R * 0.9, 0, 0, R * 7);
+      const breathe = 0.025 * Math.sin(bhTime * 0.0011); // hafif nefes alan parıltı
+      glow.addColorStop(0, `rgba(255,99,99,${0.16 + breathe + bhDive * 0.12})`);
+      glow.addColorStop(0.3, `rgba(255,99,99,${0.05 + bhDive * 0.04})`);
+      glow.addColorStop(1, 'rgba(255,99,99,0)');
+      ctx.fillStyle = glow;
+      ctx.beginPath(); ctx.arc(0, 0, R * 7, 0, TAU); ctx.fill();
+
+      // 2) Diskin arka yarısı (karadeliğin arkasında kalan)
+      drawDiskHalf(R, tilt, false);
+
+      // 3) Kütleçekimsel mercek halkası (diskin bükülmüş görüntüsü)
+      ctx.save();
+      ctx.globalCompositeOperation = 'lighter';
+      const lg = ctx.createRadialGradient(0, 0, R * 0.98, 0, 0, R * 1.6);
+      lg.addColorStop(0, 'rgba(255,240,235,0)');
+      lg.addColorStop(0.05, 'rgba(255,235,230,0.9)');
+      lg.addColorStop(0.15, 'rgba(255,120,115,0.55)');
+      lg.addColorStop(0.45, 'rgba(255,99,99,0.16)');
+      lg.addColorStop(1, 'rgba(255,99,99,0)');
+      ctx.fillStyle = lg;
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.6, 0, TAU); ctx.fill();
+      ctx.lineCap = 'round';
+      const k = R / 80;
+      for (const l of bhLens) {
+        const dop = 1 - 0.5 * Math.cos(l.a + l.len / 2);
+        ctx.strokeStyle = `rgba(255,170,160,${Math.min(1, l.alpha * dop * 0.6)})`;
+        ctx.lineWidth = l.w * k;
+        ctx.beginPath(); ctx.arc(0, 0, l.r * R, l.a, l.a + l.len); ctx.stroke();
+      }
+      // Foton halkası
+      ctx.strokeStyle = 'rgba(255,110,105,0.35)'; ctx.lineWidth = 5 * k;
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.02, 0, TAU); ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,235,230,0.95)'; ctx.lineWidth = 1.4 * k;
+      ctx.beginPath(); ctx.arc(0, 0, R * 1.015, 0, TAU); ctx.stroke();
+      ctx.restore();
+
+      // 4) Olay ufku
+      ctx.fillStyle = '#000';
+      ctx.beginPath(); ctx.arc(0, 0, R, 0, TAU); ctx.fill();
+
+      // 5) Diskin ön yarısı (olay ufkunun önünden geçen)
+      drawDiskHalf(R, tilt, true);
+
+      ctx.restore();
+    }
 
     function resize() {
       width = window.innerWidth;
       height = window.innerHeight;
-      canvas.width = width;
-      canvas.height = height;
+      DPR = Math.min(window.devicePixelRatio || 1, 2); // retina ekranlarda keskin görüntü
+      canvas.width = width * DPR;
+      canvas.height = height * DPR;
+      bhCX = width / 2; bhCY = height * BH_Y;
+      buildBackground();
+      initTwinkles();
+      initBlackHole();
       initParticles();
     }
-    window.addEventListener('resize', resize);
+    // Mobilde adres çubuğu açılıp kapanınca boşuna yeniden çizmesin
+    let lastW = 0;
+    window.addEventListener('resize', () => {
+      if (isMobileDevice && window.innerWidth === lastW) return;
+      lastW = window.innerWidth; resize();
+    });
 
     if (!isMobileDevice) {
-      document.addEventListener('mousemove', (e) => { mouse.x = e.clientX; mouse.y = e.clientY; });
-      document.addEventListener('mouseout', () => { mouse.x = null; mouse.y = null; });
+      document.addEventListener('mousemove', (e) => {
+        mouse.x = e.clientX; mouse.y = e.clientY;
+        par.tx = (e.clientX / width - 0.5) * -2; par.ty = (e.clientY / height - 0.5) * -2;
+      });
+      document.addEventListener('mouseout', (e) => { if (!e.relatedTarget) { mouse.x = null; mouse.y = null; par.tx = 0; par.ty = 0; } });
     }
 
     function checkWarpTarget(e) {
@@ -1030,14 +1513,17 @@
       }
       update() {
         this.prevX = this.x; this.prevY = this.y;
-        let cx = width / 2, cy = height / 2;
+        let cx = bhCX, cy = bhCY;
         if (this.alpha < this.targetAlpha) this.alpha += 0.015;
         if (warpSpeed > 1.5) {
           let dx = this.x - cx, dy = this.y - cy;
           let angle = Math.atan2(dy, dx), dist = Math.sqrt(dx * dx + dy * dy) || 1;
           this.x += Math.cos(angle) * (warpSpeed + dist * 0.035); this.y += Math.sin(angle) * (warpSpeed + dist * 0.035);
+          // Warp sırasında karadeliğin etrafında hafif girdap
+          const swirl = warpSpeed * 0.35 * bhDive;
+          this.x += Math.sin(angle) * swirl; this.y -= Math.cos(angle) * swirl;
           if (this.x < 0 || this.x > width || this.y < 0 || this.y > height) {
-            let resetAngle = Math.random() * Math.PI * 2, r = Math.random() * (width * 0.08);
+            let resetAngle = Math.random() * Math.PI * 2, r = bhCurrentR * 1.15 + Math.random() * (width * 0.08);
             this.x = cx + Math.cos(resetAngle) * r; this.y = cy + Math.sin(resetAngle) * r;
             this.prevX = this.x; this.prevY = this.y; this.alpha = 0; this.targetAlpha = Math.random() * 0.7 + 0.3;
           }
@@ -1056,6 +1542,10 @@
         }
       }
       draw() {
+        // Olay ufkunun içindeki yıldızları gizle (karadeliğin arkasında kalırlar)
+        this.hidden = false;
+        const hx = this.x - bhCX, hy = this.y - bhCY, hr = bhCurrentR * 1.08;
+        if (hx * hx + hy * hy < hr * hr) { this.hidden = true; return; }
         if (warpSpeed > 2.5) {
           ctx.beginPath(); ctx.moveTo(this.prevX, this.prevY); ctx.lineTo(this.x, this.y);
           let warpAlpha = Math.min(1, warpSpeed / 10);
@@ -1072,20 +1562,30 @@
       let numberOfParticles = Math.min(Math.floor((width * height) / density), maxParticles);
       for (let i = 0; i < numberOfParticles; i++) particles.push(new Particle());
     }
-    function animateParticles() {
-      requestAnimationFrame(animateParticles); ctx.clearRect(0, 0, width, height);
+    function animateParticles(t = 0) {
+      requestAnimationFrame(animateParticles);
       if (isWarping) warpSpeed += (28 - warpSpeed) * 0.08; else warpSpeed += (0 - warpSpeed) * 0.1;
+      par.x += (par.tx - par.x) * 0.04; par.y += (par.ty - par.y) * 0.04;
+      ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
+      ctx.globalCompositeOperation = 'source-over';
+      ctx.globalAlpha = 1;
+      drawBackground(t);
+      drawTwinkles(t);
+      updateShooting(t);
+      bhTime = t;
       if (warpSpeed > 10 && shakeWrapper) {
         let shakeX = (Math.random() - 0.5) * (warpSpeed * 0.1), shakeY = (Math.random() - 0.5) * (warpSpeed * 0.1);
         shakeWrapper.style.transform = `translate(${shakeX}px, ${shakeY}px)`;
       } else if (shakeWrapper) { shakeWrapper.style.transform = `translate(0px, 0px)`; }
+      updateBlackHole();
+      drawBlackHole();
       for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
       if (warpSpeed < 2) {
         ctx.lineWidth = 0.8; let connectDistSq = isMobileDevice ? 6400 : 12100;
         for (let i = 0; i < particles.length; i++) {
           for (let j = i + 1; j < particles.length; j++) {
             let dx = particles[i].x - particles[j].x, dy = particles[i].y - particles[j].y, distSq = dx * dx + dy * dy;
-            if (distSq < connectDistSq) {
+            if (distSq < connectDistSq && !particles[i].hidden && !particles[j].hidden) {
               let distance = Math.sqrt(distSq); ctx.beginPath();
               let baseAlpha = (0.15 - distance / 110) * (1 - Math.max(0, warpSpeed / 2));
               let minAlpha = Math.min(particles[i].alpha, particles[j].alpha);
@@ -1096,7 +1596,10 @@
         }
       }
     }
-    resize(); animateParticles();
+    lastW = window.innerWidth;
+    resize();
+    nextShootAt = performance.now() + 2500;
+    requestAnimationFrame(animateParticles);
 
     /* 3D TILT EFEKTİ */
     document.querySelectorAll('.game-card').forEach(card => {
@@ -1130,6 +1633,65 @@
       });
     }, { root: null, rootMargin: '0px', threshold: 0.12 });
     document.querySelectorAll('.hidden-reveal').forEach(el => observer.observe(el));
+
+    /* İSİM DEĞİŞTİRME: DariZx <-> Mustafa Durmuş (siber "decode" efekti) */
+    (function () {
+      const btn = document.getElementById('aliasToggle');
+      const heroName = document.getElementById('heroName');
+      const heroA = document.getElementById('heroNameA');
+      const heroB = document.getElementById('heroNameB');
+      const side = document.getElementById('sideName');
+      if (!btn || !heroA || !heroB || !side) return;
+
+      // Dar ekranlarda (1024–1279px) aşağı inince içerikle çakışmasın diye gizle
+      function updateSideVisibility() {
+        btn.classList.toggle('side-away', window.innerWidth < 1280 && window.scrollY > window.innerHeight * 0.6);
+      }
+      window.addEventListener('scroll', updateSideVisibility, { passive: true });
+      window.addEventListener('resize', updateSideVisibility);
+      updateSideVisibility();
+
+      const GLYPHS ='ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*<>/\\';
+      let showingAlias = false;
+
+      function scrambleTo(el, target, duration) {
+        const from = el.textContent;
+        const maxLen = Math.max(from.length, target.length);
+        const th = [];
+        for (let i = 0; i < maxLen; i++) th.push(0.2 + (i / maxLen) * 0.6 + Math.random() * 0.15);
+        const start = performance.now();
+        const id = (el._scrambleId = (el._scrambleId || 0) + 1);
+        (function frame(now) {
+          if (id !== el._scrambleId) return;
+          const t = Math.min(1, (now - start) / duration);
+          let out = '';
+          for (let i = 0; i < maxLen; i++) {
+            if (t >= th[i]) out += target[i] || '';
+            else if (t < 0.08) out += from[i] || '';
+            else out += GLYPHS[(Math.random() * GLYPHS.length) | 0];
+          }
+          el.textContent = t >= 1 ? target : out;
+          if (t < 1) requestAnimationFrame(frame);
+        })(start);
+      }
+
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        showingAlias = !showingAlias;
+        scrambleTo(heroA, showingAlias ? 'Dari' : 'Mustafa ', 750);
+        scrambleTo(heroB, showingAlias ? 'Zx' : 'Durmuş', 750);
+        scrambleTo(side, showingAlias ? 'MUSTAFA DURMUŞ' : 'DARIZX', 750);
+        [heroName, side].forEach(el => { el.classList.remove('name-swapping'); void el.offsetWidth; el.classList.add('name-swapping'); });
+        const ico = document.getElementById('swapIco');
+        if (ico) {
+          ico.classList.remove('is-flipping'); void ico.offsetWidth; ico.classList.add('is-flipping');
+          ico.addEventListener('animationend', function done(ev) {
+            if (ev.animationName !== 'swapFlip') return;
+            ico.classList.remove('is-flipping'); ico.removeEventListener('animationend', done);
+          });
+        }
+      });
+    })();
   </script>
 </body>
 </html>
