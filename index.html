@@ -369,7 +369,10 @@
 
     /* STATS */
     .stat { padding: 1.4rem 0; border-top: 1px solid var(--line); }
-    .stat .big { font-weight: 800; letter-spacing: -.04em; line-height: 1; font-size: clamp(2.4rem, 5vw, 3.8rem); color: #fff; }
+    .stat .big { position: relative; display: inline-flex; align-items: flex-start; font-weight: 800; letter-spacing: -.04em; line-height: 1; font-size: clamp(2.4rem, 5vw, 3.8rem); color: #fff; }
+    /* + / YIL / FPS: sayının sağ üstünde küçük mercan etiket */
+    .stat .unit { color: var(--coral); font-size: .36em; letter-spacing: .02em; line-height: 1; margin: .14em 0 0 .14em; }
+    .stat .unit-plus { font-size: .52em; margin: .02em 0 0 .06em; }
 
     /* SKILL ROWS */
     .skill-row {
@@ -533,9 +536,14 @@
     .hero-badge-glass {
       display: inline-flex; align-items: center; gap: 9px; padding: 6px 15px 6px 6px; user-select: none;
       font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d6;
-      background: linear-gradient(180deg, #15161a 0%, #0a0b0d 100%);
-      box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.45);
+      background: linear-gradient(180deg, rgba(21,22,26,.58) 0%, rgba(10,11,13,.58) 100%);
+      -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.35);
     }
+    /* Hover: çerçeve, parıltı ve dolgu rozetin kendi ikon rengiyle */
+    .hero-badge-glass::before { background: conic-gradient(from var(--cta-angle, 0deg), transparent 0%, transparent 55%, var(--accent) 80%, #ffffff 100%); }
+    .hero-badge-glass::after { background: linear-gradient(180deg, color-mix(in srgb, var(--accent) 4%, transparent) 0%, color-mix(in srgb, var(--accent) 22%, transparent) 100%); }
+    .hero-badge-glass:hover { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 28%, transparent), 0 6px 22px color-mix(in srgb, var(--accent) 16%, transparent); }
     .hb-ic {
       width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
       color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
@@ -544,8 +552,8 @@
     .hb-ic svg { width: 14px; height: 14px; }
     .hero-badge-glass:hover .hb-ic { transform: rotate(-10deg) scale(1.08); }
 
-    /* ÜST BAR: kenarlara doğru hafifçe şeffaflaşan cam */
-    .nav-glass { position: relative; background: linear-gradient(90deg, rgba(7,8,10,.5) 0%, rgba(7,8,10,.84) 18%, rgba(7,8,10,.84) 82%, rgba(7,8,10,.5) 100%); }
+    /* ÜST BAR: hafif şeffaf cam, kenarlara doğru biraz daha şeffaf */
+    .nav-glass { position: relative; background: linear-gradient(90deg, rgba(7,8,10,.34) 0%, rgba(7,8,10,.58) 18%, rgba(7,8,10,.58) 82%, rgba(7,8,10,.34) 100%); }
     .nav-glass::before {
       content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
       background: linear-gradient(90deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.13) 22%, rgba(255,255,255,.13) 78%, rgba(255,255,255,.05) 100%);
@@ -555,13 +563,18 @@
     /* KREATİF VİZYON paragrafı: karadeliğin parlak ışığı üstünde de okunsun */
     #aboutText { position: relative; color: #b9b9bc; text-shadow: 0 2px 18px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.7); }
     /* Aynı karartma: başlık, üst etiket ve istatistikler */
-    #hakkimda h2, #hakkimda .stat, #hakkimda .sec-head .eyebrow { position: relative; text-shadow: 0 2px 18px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.6); }
-    #hakkimda h2::before, #hakkimda .stat::before, #hakkimda .sec-head .eyebrow::before {
+    #hakkimda h2, #hakkimda .sec-head .eyebrow { position: relative; text-shadow: 0 2px 18px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.6); }
+    #hakkimda h2::before, #hakkimda .sec-head .eyebrow::before {
       content: ''; position: absolute; z-index: -1; pointer-events: none;
       background: radial-gradient(ellipse at center, rgba(4,5,6,.6) 0%, rgba(4,5,6,.36) 50%, rgba(4,5,6,0) 75%);
     }
     #hakkimda h2::before { inset: -30px -50px; }
-    #hakkimda .stat::before { inset: -6px -28px -10px; }
+    /* İstatistikler: karartma yalnızca sayının arkasında */
+    #hakkimda .stat .big::before {
+      content: ''; position: absolute; inset: -.42em -.5em; z-index: -1; pointer-events: none;
+      background: radial-gradient(closest-side, rgba(4,5,6,.62) 0%, rgba(4,5,6,.34) 55%, rgba(4,5,6,0) 100%);
+    }
+    #hakkimda .stat .big + div { position: relative; text-shadow: 0 1px 8px rgba(0,0,0,.9); }
     #hakkimda .sec-head .eyebrow::before { inset: -14px -36px; }
     #aboutText::before {
       content: ''; position: absolute; inset: -28px -40px; z-index: -1; pointer-events: none;
@@ -690,12 +703,13 @@
         </p>
       </div>
 
-      <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-8">
+      <div class="stats-grid mt-16 grid grid-cols-2 sm:grid-cols-3 md:grid-cols-5 gap-x-6">
         <!-- İSTATİSTİKLER: sayıyı değiştirmek için hem data-to'yu hem içindeki yazıyı güncelle (sayılar görünür olunca 0'dan sayarak gelir) -->
         <div class="stat"><div class="big"><span class="count" data-to="3">3</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statPlayStore">Yayındaki Oyun</div></div>
         <div class="stat"><div class="big"><span class="count" data-to="15">15</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statLocLangs">Lokalizasyon Dili</div></div>
-        <div class="stat"><div class="big"><span class="count" data-to="500">500</span><span class="text-coral">+</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statDownloads">Toplam İndirme</div></div>
-        <div class="stat"><div class="big"><span class="count" data-to="2">2</span><span class="text-coral text-2xl align-top ml-1" data-i18n="statYearsUnit">YIL</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statYears">Unity Deneyimi</div></div>
+        <div class="stat"><div class="big"><span class="count" data-to="500">500</span><span class="unit unit-plus">+</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statDownloads">Toplam İndirme</div></div>
+        <div class="stat"><div class="big"><span class="count" data-to="2">2</span><span class="unit" data-i18n="statYearsUnit">YIL</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statYears">Unity Deneyimi</div></div>
+        <div class="stat"><div class="big"><span class="count" data-to="60">60</span><span class="unit" lang="en">FPS</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statFps">Akıcı Oynanış</div></div>
       </div>
     </section>
 
@@ -756,9 +770,9 @@
           <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V14M12 20V8M18 20V4"/></svg></span>
           <span><span class="svc-nm">Analytics</span><span class="svc-sub" data-i18n="svcAnalytics">Oyuncu analizi</span></span>
         </div>
-        <div class="svc" style="--accent:#c084fc;--accent-soft:rgba(192,132,252,.14)">
-          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
-          <span><span class="svc-nm">Clipchamp</span><span class="svc-sub" data-i18n="svcVideo">Fragman &amp; video</span></span>
+        <div class="svc" style="--accent:#ff8a3d;--accent-soft:rgba(255,138,61,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.07-2.14-.22-4.05 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.15.43-2.29 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></span>
+          <span><span class="svc-nm">Firebase</span><span class="svc-sub" data-i18n="svcFirebase">Hata takibi &amp; bulut</span></span>
         </div>
       </div>
     </section>
@@ -933,8 +947,8 @@
         heroSubtitle: "Sürükleyici mekanikler, performans optimizasyonlu gerçek zamanlı mimariler ve interaktif dijital dünyalar tasarlayan Unity Geliştiricisi & Oyun Tasarımcısı.",
         aboutEyebrow: "KREATİF VİZYON", aboutTitle: "Kodların Ötesinde",
         aboutText: "Sadece kod yazmakla kalmıyor, oyuncuları içine çeken <strong class=\"text-white font-medium\">dünyalar, mekanikler ve hikayeler</strong> tasarlıyorum. Performans optimizasyonundan detaylı bölüm tasarımlarına kadar, oyun geliştirmenin her aşamasında sanatı ve teknik altyapıyı ustalıkla harmanlıyorum.",
-        svcEyebrow: "YAYIN & BÜYÜME", svcPublish: "Yayınlama", svcMonet: "Gelir modeli", svcAcq: "Kullanıcı edinme", svcGames: "Başarımlar & kayıtlar", svcAnalytics: "Oyuncu analizi", svcVideo: "Fragman & video",
-        statPlayStore: "Yayındaki Oyun", statLocLangs: "Lokalizasyon Dili", statDownloads: "Toplam İndirme", statYears: "Unity Deneyimi", statYearsUnit: "YIL", metaDownloads: "indirme", metaLangs: "15 dil",
+        svcEyebrow: "YAYIN & BÜYÜME", svcPublish: "Yayınlama", svcMonet: "Gelir modeli", svcAcq: "Kullanıcı edinme", svcGames: "Başarımlar & kayıtlar", svcAnalytics: "Oyuncu analizi", svcFirebase: "Hata takibi & bulut",
+        statPlayStore: "Yayındaki Oyun", statLocLangs: "Lokalizasyon Dili", statDownloads: "Toplam İndirme", statYears: "Unity Deneyimi", statFps: "Akıcı Oynanış", statYearsUnit: "YIL", metaDownloads: "indirme", metaLangs: "15 dil",
         skillsEyebrow: "TEÇHİZAT DEPOSU", skillsTitle: "Teknoloji & Araçlar", projectsEyebrow: "PROJELER",
         projectsTitle: "Play Store'da Keşfet", alienDesc: "Galaksiler arası maceraya atıl ve sınırları zorla.",
         lexyDesc: "15 farklı dil desteğiyle zamana karşı yarışarak kelimeleri patlat!", chainDesc: "Aynı renkteki blokları patlatarak ilerlediğin sürükleyici bir bulmaca.",
@@ -948,8 +962,8 @@
         heroSubtitle: "Unity Developer & Game Designer crafting immersive mechanics, performance-optimized real-time architectures, and interactive digital worlds.",
         aboutEyebrow: "CREATIVE VISION", aboutTitle: "Beyond The Code",
         aboutText: "I don't just write code; I craft <strong class=\"text-white font-medium\">immersive worlds, mechanics, and stories</strong> that captivate players. From performance optimization to detailed level design, I masterfully blend art and technical infrastructure.",
-        svcEyebrow: "PUBLISHING & GROWTH", svcPublish: "Publishing", svcMonet: "Monetization", svcAcq: "User acquisition", svcGames: "Achievements & saves", svcAnalytics: "Player insights", svcVideo: "Trailers & video",
-        statPlayStore: "Published Games", statLocLangs: "Localization Languages", statDownloads: "Total Downloads", statYears: "Unity Experience", statYearsUnit: "YRS", metaDownloads: "downloads", metaLangs: "15 languages",
+        svcEyebrow: "PUBLISHING & GROWTH", svcPublish: "Publishing", svcMonet: "Monetization", svcAcq: "User acquisition", svcGames: "Achievements & saves", svcAnalytics: "Player insights", svcFirebase: "Crash reports & cloud",
+        statPlayStore: "Published Games", statLocLangs: "Localization Languages", statDownloads: "Total Downloads", statYears: "Unity Experience", statFps: "Smooth Gameplay", statYearsUnit: "YRS", metaDownloads: "downloads", metaLangs: "15 languages",
         skillsEyebrow: "GEAR VAULT", skillsTitle: "Tech & Tools", projectsEyebrow: "PROJECTS",
         projectsTitle: "Discover on Play Store", alienDesc: "Embark on an intergalactic adventure and push the boundaries.",
         lexyDesc: "Race against time and pop words with 15 language options!", chainDesc: "An engaging puzzle game where you blast matching colored blocks.",
@@ -963,8 +977,8 @@
         heroSubtitle: "Desarrollador de Unity y Diseñador de Juegos que crea mecánicas envolventes, arquitecturas en tiempo real optimizadas para el rendimiento y mundos digitales interactivos.",
         aboutEyebrow: "VISIÓN CREATIVA", aboutTitle: "Más Allá del Código",
         aboutText: "No solo escribo código; creo <strong class=\"text-white font-medium\">mundos envolventes, mecánicas e historias</strong> que cautivan a los jugadores. Desde la optimización del rendimiento hasta el diseño detallado de niveles, combino con maestría el arte y la infraestructura técnica en cada etapa del desarrollo de juegos.",
-        svcEyebrow: "PUBLICACIÓN Y CRECIMIENTO", svcPublish: "Publicación", svcMonet: "Monetización", svcAcq: "Captación de usuarios", svcGames: "Logros y guardado", svcAnalytics: "Análisis de jugadores", svcVideo: "Tráilers y vídeo",
-        statPlayStore: "Juegos Publicados", statLocLangs: "Idiomas de Localización", statDownloads: "Descargas Totales", statYears: "Experiencia en Unity", statYearsUnit: "AÑOS", metaDownloads: "descargas", metaLangs: "15 idiomas",
+        svcEyebrow: "PUBLICACIÓN Y CRECIMIENTO", svcPublish: "Publicación", svcMonet: "Monetización", svcAcq: "Captación de usuarios", svcGames: "Logros y guardado", svcAnalytics: "Análisis de jugadores", svcFirebase: "Errores y nube",
+        statPlayStore: "Juegos Publicados", statLocLangs: "Idiomas de Localización", statDownloads: "Descargas Totales", statYears: "Experiencia en Unity", statFps: "Juego Fluido", statYearsUnit: "AÑOS", metaDownloads: "descargas", metaLangs: "15 idiomas",
         skillsEyebrow: "DEPÓSITO DE EQUIPAMIENTO", skillsTitle: "Tecnología y Herramientas", projectsEyebrow: "PROYECTOS",
         projectsTitle: "Descubre en Play Store", alienDesc: "Embárcate en una aventura intergaláctica y desafía los límites.",
         lexyDesc: "¡Compite contra el tiempo y explota palabras con soporte en 15 idiomas!", chainDesc: "Un rompecabezas envolvente en el que avanzas haciendo explotar bloques del mismo color.",
@@ -978,8 +992,8 @@
         heroSubtitle: "Unity-udvikler og spildesigner, der skaber indlevende mekanikker, ydelsesoptimerede realtidsarkitekturer og interaktive digitale verdener.",
         aboutEyebrow: "KREATIV VISION", aboutTitle: "Ud over koden",
         aboutText: "Jeg skriver ikke bare kode; jeg skaber <strong class=\"text-white font-medium\">indlevende verdener, mekanikker og historier</strong>, der fanger spillere. Fra ydelsesoptimering til detaljeret banedesign forener jeg kunst og teknisk infrastruktur i alle faser af spiludviklingen.",
-        svcEyebrow: "UDGIVELSE & VÆKST", svcPublish: "Udgivelse", svcMonet: "Indtjening", svcAcq: "Brugerakkvisition", svcGames: "Præstationer & gemte spil", svcAnalytics: "Spillerindsigt", svcVideo: "Trailere & video",
-        statPlayStore: "Udgivne Spil", statLocLangs: "Lokaliseringssprog", statDownloads: "Downloads i Alt", statYears: "Unity-erfaring", statYearsUnit: "ÅR", metaDownloads: "downloads", metaLangs: "15 sprog",
+        svcEyebrow: "UDGIVELSE & VÆKST", svcPublish: "Udgivelse", svcMonet: "Indtjening", svcAcq: "Brugerakkvisition", svcGames: "Præstationer & gemte spil", svcAnalytics: "Spillerindsigt", svcFirebase: "Fejlrapporter & cloud",
+        statPlayStore: "Udgivne Spil", statLocLangs: "Lokaliseringssprog", statDownloads: "Downloads i Alt", statYears: "Unity-erfaring", statFps: "Flydende Gameplay", statYearsUnit: "ÅR", metaDownloads: "downloads", metaLangs: "15 sprog",
         skillsEyebrow: "UDSTYRSLAGER", skillsTitle: "Teknologi & Værktøjer", projectsEyebrow: "PROJEKTER",
         projectsTitle: "Oplev på Play Store", alienDesc: "Tag på et intergalaktisk eventyr og skub til grænserne.",
         lexyDesc: "Kæmp mod tiden og spræng ord med 15 sprogmuligheder!", chainDesc: "Et fængslende puslespil, hvor du sprænger matchende farvede brikker.",
