@@ -9,32 +9,24 @@
   <meta property="og:title" content="Mustafa Durmuş — Unity Developer & Game Designer">
   <meta property="og:description" content="Mustafa Durmuş — Unity Geliştiricisi ve Oyun Tasarımcısı portfolyo web sitesi. Sürükleyici mekanikler, akıcı animasyonlar ve çoklu dil desteği.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://darizx.vercel.app/">
+  <link rel="canonical" href="https://darizx.vercel.app/">
+  <!-- PAYLAŞIM GÖRSELİ: WhatsApp/LinkedIn/Discord/X bağlantı önizlemesi (og-image.jpg, 1200x630) -->
+  <meta property="og:image" content="https://darizx.vercel.app/og-image.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Mustafa Durmuş — Unity Developer & Game Designer">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://darizx.vercel.app/og-image.jpg">
+  <meta name="theme-color" content="#040506">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="icon" href="favicon-32.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Sarala:wght@700&display=swap" rel="stylesheet">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: 'class',
-      theme: {
-        extend: {
-          colors: {
-            void: '#040506', ink: '#07080a', obsidian: '#111214', graphite: '#1b1c1e',
-            smoke: '#6a6b6c', ash: '#9c9c9d', mist: '#e6e6e6', iron: '#454647',
-            slate: '#2f3031', coral: '#ff6363', ember: '#452324', sky: '#63a1ff',
-          },
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
-            mono: ['JetBrains Mono', 'monospace'],
-          }
-        }
-      }
-    }
-  </script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Sarala:wght@700&display=swap" rel="stylesheet">
+  <!-- Tailwind artık derlenmiş dosyadan geliyor (tailwind.css). Yeni sınıf eklersen: npm run build:css -->
 
   <style>
     :root {
@@ -363,7 +355,6 @@
       transition: opacity 0.22s cubic-bezier(0.4, 0, 0.2, 1),
                   transform 0.22s cubic-bezier(0.4, 0, 0.2, 1),
                   filter 0.22s ease;
-      will-change: opacity, transform, filter;
     }
 
     .lang-trans-fading {
@@ -438,6 +429,64 @@
     .game-info h3 { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 1.4rem; margin-bottom: 0.4rem; color: #fff; letter-spacing: -0.02em; text-shadow: 0 2px 10px rgba(0, 0, 0, 0.7); }
     .game-info p { color: #c4c4c8; font-size: 0.9rem; line-height: 1.45; text-shadow: 0 1px 5px rgba(0, 0, 0, 0.8); }
 
+    /* Kart altındaki Play Store bilgileri */
+    .game-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: .95rem; }
+    .gm-chip {
+      display: inline-flex; align-items: center; gap: 5px; padding: .28rem .55rem; border-radius: 6px;
+      font-family: 'JetBrains Mono', monospace; font-size: .66rem; letter-spacing: .06em; text-transform: uppercase;
+      color: #c4c4c8; background: rgba(7, 8, 10, .55); border: 1px solid rgba(255, 255, 255, .1);
+      transition: border-color .3s ease, color .3s ease;
+    }
+    .gm-chip svg { width: 11px; height: 11px; }
+    .game-card-red   { --card-accent: #ff6363; }
+    .game-card-blue  { --card-accent: #63a1ff; }
+    .game-card-green { --card-accent: #34d399; }
+    .gm-accent { color: #fff; }
+    .gm-accent svg { color: var(--card-accent); }
+    .game-card:hover .gm-chip { border-color: rgba(255, 255, 255, .18); }
+    .game-card:hover .gm-accent { border-color: var(--card-accent); }
+
+    .gm-pegi { padding-left: .3rem; }
+    .gm-pegi svg { width: 13px; height: 16px; border-radius: 2px; }
+    .gm-rating { color: #fff; }
+    .gm-rating svg { color: #fbbf24; }
+
+    /* YAYIN & BÜYÜME KARTLARI */
+    .svc-head { margin: 3.5rem 0 1.1rem; padding-bottom: .9rem; border-bottom: 1px solid var(--line); }
+    .svc-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+    @media (max-width: 900px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (max-width: 520px) { .svc-grid { grid-template-columns: 1fr; } }
+    .svc {
+      position: relative; display: flex; align-items: center; gap: .95rem; padding: 1rem 1.1rem;
+      border: 1px solid var(--line); border-radius: 14px; background: rgba(255, 255, 255, .02); overflow: hidden;
+      transition: border-color .35s ease, transform .4s cubic-bezier(.16,1,.3,1), background .35s ease;
+    }
+    .svc:hover { border-color: var(--accent); transform: translateY(-3px); background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,.02) 70%); }
+    .svc-ic {
+      flex-shrink: 0; width: 42px; height: 42px; border-radius: 50%; display: flex; align-items: center; justify-content: center;
+      color: var(--accent); background: var(--accent-soft); border: 1px solid transparent;
+      transition: transform .45s cubic-bezier(.16,1,.3,1), border-color .3s ease;
+    }
+    .svc-ic svg { width: 19px; height: 19px; }
+    .svc:hover .svc-ic { transform: scale(1.08) rotate(-8deg); border-color: var(--accent); }
+    .svc-nm { display: block; font-size: 15px; font-weight: 600; color: #fff; letter-spacing: -.01em; }
+    .svc-sub { display: block; margin-top: 2px; font-family: 'JetBrains Mono', monospace; font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; color: #6a6b6c; }
+    #yetenekler.show-reveal .svc { animation: rowIn .7s cubic-bezier(.16,1,.3,1) both; }
+    #yetenekler.show-reveal .svc:nth-child(1) { animation-delay: .40s; }
+    #yetenekler.show-reveal .svc:nth-child(2) { animation-delay: .46s; }
+    #yetenekler.show-reveal .svc:nth-child(3) { animation-delay: .52s; }
+    #yetenekler.show-reveal .svc:nth-child(4) { animation-delay: .58s; }
+    #yetenekler.show-reveal .svc:nth-child(5) { animation-delay: .64s; }
+    #yetenekler.show-reveal .svc:nth-child(6) { animation-delay: .70s; }
+
+    /* Üstüne gelince oynanan video (sadece data-video verilmiş kartlarda, ilk hover'da yüklenir) */
+    .game-video {
+      position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; z-index: 0;
+      opacity: 0; transition: opacity .45s ease, transform .5s cubic-bezier(.16,1,.3,1); pointer-events: none;
+    }
+    .game-video.is-playing { opacity: 1; }
+    .game-card:hover .game-video { transform: scale(1.06); }
+
     /* CONTACT */
     .contact-link {
       position: relative; display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 1rem;
@@ -480,7 +529,47 @@
       .skill-row { grid-template-columns: 2rem 1fr 1.5rem; }
       .skill-row .rl { display: none; }
     }
+    /* HERO ROZETLERİ: tutarlı çizgi ikonlar + ince parlak çerçeve */
+    .hero-badge-glass {
+      display: inline-flex; align-items: center; gap: 9px; padding: 6px 15px 6px 6px; user-select: none;
+      font-family: 'JetBrains Mono', monospace; font-size: 12px; color: #d4d4d6;
+      background: linear-gradient(180deg, #15161a 0%, #0a0b0d 100%);
+      box-shadow: inset 0 0 0 1px rgba(255,255,255,.09), inset 0 1px 0 rgba(255,255,255,.07), 0 8px 24px rgba(0,0,0,.45);
+    }
+    .hb-ic {
+      width: 26px; height: 26px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--accent) 35%, transparent);
+      transition: transform .45s cubic-bezier(.16,1,.3,1);
+    }
+    .hb-ic svg { width: 14px; height: 14px; }
+    .hero-badge-glass:hover .hb-ic { transform: rotate(-10deg) scale(1.08); }
+
+    /* ÜST BAR: kenarlara doğru hafifçe şeffaflaşan cam */
+    .nav-glass { position: relative; background: linear-gradient(90deg, rgba(7,8,10,.5) 0%, rgba(7,8,10,.84) 18%, rgba(7,8,10,.84) 82%, rgba(7,8,10,.5) 100%); }
+    .nav-glass::before {
+      content: ''; position: absolute; inset: 0; border-radius: inherit; padding: 1px; pointer-events: none;
+      background: linear-gradient(90deg, rgba(255,255,255,.05) 0%, rgba(255,255,255,.13) 22%, rgba(255,255,255,.13) 78%, rgba(255,255,255,.05) 100%);
+      -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask-composite: exclude;
+    }
+
+    /* KREATİF VİZYON paragrafı: karadeliğin parlak ışığı üstünde de okunsun */
+    #aboutText { position: relative; color: #b9b9bc; text-shadow: 0 2px 18px rgba(0,0,0,.95), 0 0 3px rgba(0,0,0,.7); }
+    /* Aynı karartma: başlık, üst etiket ve istatistikler */
+    #hakkimda h2, #hakkimda .stat, #hakkimda .sec-head .eyebrow { position: relative; text-shadow: 0 2px 18px rgba(0,0,0,.9), 0 0 3px rgba(0,0,0,.6); }
+    #hakkimda h2::before, #hakkimda .stat::before, #hakkimda .sec-head .eyebrow::before {
+      content: ''; position: absolute; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(4,5,6,.6) 0%, rgba(4,5,6,.36) 50%, rgba(4,5,6,0) 75%);
+    }
+    #hakkimda h2::before { inset: -30px -50px; }
+    #hakkimda .stat::before { inset: -6px -28px -10px; }
+    #hakkimda .sec-head .eyebrow::before { inset: -14px -36px; }
+    #aboutText::before {
+      content: ''; position: absolute; inset: -28px -40px; z-index: -1; pointer-events: none;
+      background: radial-gradient(ellipse at center, rgba(4,5,6,.62) 0%, rgba(4,5,6,.38) 50%, rgba(4,5,6,0) 75%);
+    }
   </style>
+  <!-- Özel stillerden SONRA yüklenmeli (eski CDN de stillerini buraya ekliyordu; sıralama aynı kalsın) -->
+  <link rel="stylesheet" href="tailwind.css">
 </head>
 
 <body class="relative text-ash selection:bg-coral selection:text-white">
@@ -488,16 +577,6 @@
   <!-- YAYLI İMLEÇ -->
   <div class="spring-cursor-ring" id="springCursorRing"></div>
   <div class="spring-cursor-dot" id="springCursorDot"></div>
-
-  <!-- Debug Panel -->
-  <div id="debugPanel" class="fixed bottom-4 left-4 font-mono text-[11px] text-coral/80 bg-ink/70 p-3 rounded-lg border border-slate/50 z-[9000] pointer-events-none backdrop-blur-md hidden md:block">
-    <div>{</div>
-    <div class="ml-3">mouseX: <span id="dbgX" class="text-white">0</span>;</div>
-    <div class="ml-3">mouseY: <span id="dbgY" class="text-white">0</span>;</div>
-    <div class="ml-3">keyPressed: <span id="dbgKey" class="text-white">""</span>;</div>
-    <div class="ml-3">status: <span class="text-emerald-400">"dev_mode"</span>;</div>
-    <div>}</div>
-  </div>
 
   <canvas id="spaceCanvas"></canvas>
 
@@ -507,7 +586,7 @@
 
   <!-- ÜST ÇUBUK -->
   <header class="fixed top-3 sm:top-4 left-0 right-0 z-50 px-3 sm:px-4 flex justify-center">
-    <nav class="w-full max-w-4xl bg-ink/80 backdrop-blur-[48px] border border-slate/80 rounded-full pl-4 sm:pl-6 pr-2 sm:pr-2.5 py-1.5 sm:py-2 flex items-center justify-between shadow-2xl">
+    <nav class="nav-glass w-full max-w-4xl backdrop-blur-[20px] rounded-full pl-4 sm:pl-6 pr-2 sm:pr-2.5 py-1.5 sm:py-2 flex items-center justify-between shadow-2xl">
       <a href="#hero" class="text-white text-sm sm:text-[15px] font-semibold tracking-tight shrink-0">Mustafa<span class="text-coral">.</span></a>
 
       <div class="hidden md:flex items-center gap-6">
@@ -584,10 +663,10 @@
       </p>
 
       <div class="pt-4 flex flex-wrap items-center justify-center gap-3">
-        <div class="hero-badge-glass px-4 py-2 text-xs font-mono text-ash flex items-center gap-2 select-none"><span class="text-coral">🎮</span> Unity Engine</div>
-        <div class="hero-badge-glass px-4 py-2 text-xs font-mono text-ash flex items-center gap-2 select-none"><span class="text-sky">⚙️</span> C# / .NET</div>
-        <div class="hero-badge-glass px-4 py-2 text-xs font-mono text-ash flex items-center gap-2 select-none"><span class="text-emerald-400">🕹️</span> Gameplay Mechanics</div>
-        <div class="hero-badge-glass px-4 py-2 text-xs font-mono text-ash flex items-center gap-2 select-none"><span class="text-purple-400">🤖</span> AI-Assisted Dev</div>
+        <div class="hero-badge-glass" style="--accent:#ff6363;--accent-soft:rgba(255,99,99,.14)"><span class="hb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></span><span lang="en">Unity Engine</span></div>
+        <div class="hero-badge-glass" style="--accent:#a78bfa;--accent-soft:rgba(167,139,250,.15)"><span class="hb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="8 6 2 12 8 18"/><polyline points="16 18 22 12 16 6"/></svg></span><span lang="en">C# / .NET</span></div>
+        <div class="hero-badge-glass" style="--accent:#34d399;--accent-soft:rgba(52,211,153,.14)"><span class="hb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 11h4M8 9v4"/><circle cx="15.5" cy="10.5" r=".6" fill="currentColor"/><circle cx="17.5" cy="13" r=".6" fill="currentColor"/><path d="M7.5 5h9a5 5 0 0 1 4.9 6l-1 5a3 3 0 0 1-5.2 1.4L13.7 16h-3.4l-1.5 1.4A3 3 0 0 1 3.6 16l-1-5A5 5 0 0 1 7.5 5z"/></svg></span><span lang="en">Gameplay Mechanics</span></div>
+        <div class="hero-badge-glass" style="--accent:#63a1ff;--accent-soft:rgba(99,161,255,.15)"><span class="hb-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg></span><span lang="en">AI-Assisted Dev</span></div>
       </div>
     </div>
 
@@ -612,10 +691,11 @@
       </div>
 
       <div class="mt-16 grid grid-cols-2 md:grid-cols-4 gap-x-8">
-        <div class="stat"><div class="big">3+</div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statPlayStore">Play Store Yayınlanma</div></div>
-        <div class="stat"><div class="big">15+</div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statLocLangs">Lokalizasyon Dili</div></div>
-        <div class="stat"><div class="big">60<span class="text-coral text-2xl align-top ml-1">FPS</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statFpsOpt">Hedef Optimizasyon</div></div>
-        <div class="stat"><div class="big">100<span class="text-coral">%</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statCleanArch">Temiz Mimari</div></div>
+        <!-- İSTATİSTİKLER: sayıyı değiştirmek için hem data-to'yu hem içindeki yazıyı güncelle (sayılar görünür olunca 0'dan sayarak gelir) -->
+        <div class="stat"><div class="big"><span class="count" data-to="3">3</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statPlayStore">Yayındaki Oyun</div></div>
+        <div class="stat"><div class="big"><span class="count" data-to="15">15</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statLocLangs">Lokalizasyon Dili</div></div>
+        <div class="stat"><div class="big"><span class="count" data-to="500">500</span><span class="text-coral">+</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statDownloads">Toplam İndirme</div></div>
+        <div class="stat"><div class="big"><span class="count" data-to="2">2</span><span class="text-coral text-2xl align-top ml-1" data-i18n="statYearsUnit">YIL</span></div><div class="mt-3 font-mono text-[11px] text-smoke uppercase tracking-wider" data-i18n="statYears">Unity Deneyimi</div></div>
       </div>
     </section>
 
@@ -627,26 +707,58 @@
       </div>
       <h2 class="text-4xl md:text-6xl font-extrabold text-white tracking-[-0.045em] leading-[0.95] mb-10" data-i18n="skillsTitle">Teknoloji & Araçlar</h2>
 
-      <div>
+      <!-- GELİŞTİRME ARAÇLARI -->
+      <div class="skill-list">
         <div class="skill-row" style="--accent:#ff6363">
-          <span class="idx">01</span><span class="nm">Unity Engine</span><span class="rl">Core Development</span>
-          <svg class="ic" fill="none" stroke="currentColor" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+          <span class="idx">01</span><span class="nm">Unity Engine</span><span class="rl" lang="en">Core Development</span>
+          <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div class="skill-row" style="--accent:#a78bfa">
+          <span class="idx">02</span><span class="nm">C# &amp; .NET</span><span class="rl" lang="en">Logic &amp; Architecture</span>
+          <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><polyline points="8 6 2 12 8 18"/><polyline points="16 18 22 12 16 6"/></svg>
         </div>
         <div class="skill-row" style="--accent:#63a1ff">
-          <span class="idx">02</span><span class="nm">C# &amp; .NET</span><span class="rl">Logic &amp; Architecture</span>
-          <svg class="ic" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><polyline points="8 6 2 12 8 18"/><polyline points="16 18 22 12 16 6"/></svg>
-        </div>
-        <div class="skill-row" style="--accent:#fbbf24">
-          <span class="idx">03</span><span class="nm">Leonardo AI</span><span class="rl">Asset Generation</span>
-          <svg class="ic" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2zm0 18a8 8 0 1 1 8-8 8 8 0 0 1-8 8z"/><circle cx="12" cy="12" r="3"/></svg>
-        </div>
-        <div class="skill-row" style="--accent:#c084fc">
-          <span class="idx">04</span><span class="nm">Claude &amp; LLMs</span><span class="rl">AI Workflow</span>
-          <svg class="ic" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="10" rx="2"/><circle cx="12" cy="5" r="2"/><path d="M12 7v4"/><line x1="8" y1="16" x2="8" y2="16"/><line x1="16" y1="16" x2="16" y2="16"/></svg>
+          <span class="idx">03</span><span class="nm">Visual Studio &amp; VS Code</span><span class="rl" lang="en">IDE &amp; Debugging</span>
+          <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18"/><polyline points="9 13 7 15 9 17"/><polyline points="15 13 17 15 15 17"/></svg>
         </div>
         <div class="skill-row" style="--accent:#34d399">
-          <span class="idx">05</span><span class="nm">Git &amp; DevOps</span><span class="rl">Version Control</span>
-          <svg class="ic" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><path d="M18 15a9 9 0 0 0-9-9H6"/></svg>
+          <span class="idx">04</span><span class="nm">Git &amp; GitHub</span><span class="rl" lang="en">Version Control</span>
+          <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M6 9v12"/><path d="M18 15a9 9 0 0 0-9-9H6"/></svg>
+        </div>
+        <div class="skill-row" style="--accent:#e8875f">
+          <span class="idx">05</span><span class="nm">Claude &amp; LLMs</span><span class="rl" lang="en">AI Pair Developer</span>
+          <svg class="ic" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6 5.6 18.4"/></svg>
+        </div>
+      </div>
+
+      <!-- YAYIN & BÜYÜME (Google Play servisleri) -->
+      <div class="svc-head">
+        <span class="eyebrow text-ash" data-i18n="svcEyebrow">YAYIN &amp; BÜYÜME</span>
+      </div>
+      <div class="svc-grid">
+        <div class="svc" style="--accent:#34d399;--accent-soft:rgba(52,211,153,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="7 4 19 12 7 20 7 4" fill="currentColor" stroke="none"/></svg></span>
+          <span><span class="svc-nm">Play Console</span><span class="svc-sub" data-i18n="svcPublish">Yayınlama</span></span>
+        </div>
+        <div class="svc" style="--accent:#ff6363;--accent-soft:rgba(255,99,99,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2v20"/><path d="M17 6H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg></span>
+          <span><span class="svc-nm">AdMob</span><span class="svc-sub" data-i18n="svcMonet">Gelir modeli</span></span>
+        </div>
+        <div class="svc" style="--accent:#63a1ff;--accent-soft:rgba(99,161,255,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5" fill="currentColor"/></svg></span>
+          <span><span class="svc-nm">Google Ads</span><span class="svc-sub" data-i18n="svcAcq">Kullanıcı edinme</span></span>
+        </div>
+        <div class="svc" style="--accent:#4ade80;--accent-soft:rgba(74,222,128,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M17 6h3v2a3 3 0 0 1-3 3M7 6H4v2a3 3 0 0 0 3 3"/></svg></span>
+          <span><span class="svc-nm">Play Games Services</span><span class="svc-sub" data-i18n="svcGames">Başarımlar &amp; kayıtlar</span></span>
+        </div>
+        <div class="svc" style="--accent:#fbbf24;--accent-soft:rgba(251,191,36,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 20V14M12 20V8M18 20V4"/></svg></span>
+          <span><span class="svc-nm">Analytics</span><span class="svc-sub" data-i18n="svcAnalytics">Oyuncu analizi</span></span>
+        </div>
+        <div class="svc" style="--accent:#c084fc;--accent-soft:rgba(192,132,252,.14)">
+          <span class="svc-ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="14" height="14" rx="2"/><path d="m16 10 6-3v10l-6-3"/></svg></span>
+          <span><span class="svc-nm">Clipchamp</span><span class="svc-sub" data-i18n="svcVideo">Fragman &amp; video</span></span>
         </div>
       </div>
     </section>
@@ -660,37 +772,63 @@
         </h2>
       </div>
 
+      <!-- OYUN KARTLARI: üstüne gelince oynanış videosu için karta data-video="videos/oyun.mp4" ekle (5-8 sn, sessiz, 600x800, ~0.5 MB). Eklenmezse sadece görsel görünür. -->
       <div class="cards-grid">
 
-        <a href="https://play.google.com/store/apps/details?id=com.darizx.gamealien&hl=tr" target="_blank" class="game-card game-card-red">
-          <img src="alien.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/07080a/ff6363?text=Roadbound+Alien';" alt="Roadbound Alien" class="game-image">
+        <a href="https://play.google.com/store/apps/details?id=com.darizx.gamealien&hl=tr" target="_blank" class="game-card game-card-red" data-video="videos/alien.mp4">
+          <picture>
+            <source type="image/avif" srcset="img/alien-480.avif 480w, img/alien-800.avif 800w, img/alien-1024.avif 1024w" sizes="(max-width: 650px) calc((100vw - 40px) * 1.42), (max-width: 950px) calc((100vw - 72px) * 0.71), 496px">
+            <source type="image/webp" srcset="img/alien-480.webp 480w, img/alien-800.webp 800w, img/alien-1024.webp 1024w" sizes="(max-width: 650px) calc((100vw - 40px) * 1.42), (max-width: 950px) calc((100vw - 72px) * 0.71), 496px">
+            <img src="alien.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/07080a/ff6363?text=Roadbound+Alien';" alt="Roadbound Alien" class="game-image" width="1024" height="1024" loading="lazy" decoding="async">
+          </picture>
           <div class="game-overlay">
             <div class="game-info">
               <span class="game-genre text-coral bg-coral/10 border-coral/30">CASUAL / ARCADE</span>
               <h3>Roadbound Alien</h3>
               <p data-i18n="alienDesc">Galaksiler arası maceraya atıl ve sınırları zorla.</p>
+              <div class="game-meta">
+                <span class="gm-chip" lang="en">Android</span>
+                <span class="gm-chip gm-pegi" lang="en"><svg viewBox="0 0 20 24" aria-hidden="true"><rect width="20" height="24" rx="2.5" fill="#8bc540"/><text x="10" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">3</text><rect x="1.5" y="18" width="17" height="4.5" rx="1" fill="#fff"/><text x="10" y="21.7" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="4.2" fill="#8bc540">PEGI</text></svg>PEGI 3</span>
+              </div>
             </div>
           </div>
         </a>
 
-        <a href="https://play.google.com/store/apps/details?id=com.DariZxStudio.LexyLetter" target="_blank" class="game-card game-card-blue">
-          <img src="lexy.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/07080a/63a1ff?text=Lexy+Letter';" alt="Lexy Letter" class="game-image">
+        <a href="https://play.google.com/store/apps/details?id=com.DariZxStudio.LexyLetter" target="_blank" class="game-card game-card-blue" data-video="videos/lexy.mp4">
+          <picture>
+            <source type="image/avif" srcset="img/lexy-480.avif 480w, img/lexy-800.avif 800w, img/lexy-1024.avif 1024w" sizes="(max-width: 650px) calc((100vw - 40px) * 1.42), (max-width: 950px) calc((100vw - 72px) * 0.71), 496px">
+            <source type="image/webp" srcset="img/lexy-480.webp 480w, img/lexy-800.webp 800w, img/lexy-1024.webp 1024w" sizes="(max-width: 650px) calc((100vw - 40px) * 1.42), (max-width: 950px) calc((100vw - 72px) * 0.71), 496px">
+            <img src="lexy.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/07080a/63a1ff?text=Lexy+Letter';" alt="Lexy Letter" class="game-image" width="1024" height="1024" loading="lazy" decoding="async">
+          </picture>
           <div class="game-overlay">
             <div class="game-info">
               <span class="game-genre text-sky bg-sky/10 border-sky/30">WORD / PUZZLE</span>
               <h3>Lexy Letter</h3>
               <p data-i18n="lexyDesc">15 farklı dil desteğiyle zamana karşı yarışarak kelimeleri patlat!</p>
+              <div class="game-meta">
+                <span class="gm-chip gm-accent"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><polyline points="7 10 12 15 17 10"/><path d="M5 21h14"/></svg>500+ <span data-i18n="metaDownloads">indirme</span></span>
+                <span class="gm-chip" data-i18n="metaLangs">15 dil</span>
+                <span class="gm-chip gm-pegi" lang="en"><svg viewBox="0 0 20 24" aria-hidden="true"><rect width="20" height="24" rx="2.5" fill="#8bc540"/><text x="10" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">3</text><rect x="1.5" y="18" width="17" height="4.5" rx="1" fill="#fff"/><text x="10" y="21.7" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="4.2" fill="#8bc540">PEGI</text></svg>PEGI 3</span>
+              </div>
             </div>
           </div>
         </a>
 
-        <a href="https://play.google.com/store/apps/details?id=com.darizx.chainfever" target="_blank" class="game-card game-card-green">
-          <img src="chain.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/07080a/59d499?text=Chain+Fever';" alt="Chain Fever" class="game-image">
+        <a href="https://play.google.com/store/apps/details?id=com.darizx.chainfever" target="_blank" class="game-card game-card-green" data-video="videos/chain.mp4">
+          <picture>
+            <source type="image/avif" srcset="img/chain-480.avif 480w, img/chain-800.avif 800w, img/chain-1200.avif 1200w" sizes="(max-width: 650px) calc((100vw - 40px) * 1.42), (max-width: 950px) calc((100vw - 72px) * 0.71), 496px">
+            <source type="image/webp" srcset="img/chain-480.webp 480w, img/chain-800.webp 800w, img/chain-1200.webp 1200w" sizes="(max-width: 650px) calc((100vw - 40px) * 1.42), (max-width: 950px) calc((100vw - 72px) * 0.71), 496px">
+            <img src="chain.jpg" onerror="this.onerror=null; this.src='https://placehold.co/1200x500/07080a/59d499?text=Chain+Fever';" alt="Chain Fever" class="game-image" width="1024" height="1024" loading="lazy" decoding="async">
+          </picture>
           <div class="game-overlay">
             <div class="game-info">
               <span class="game-genre text-emerald-400 bg-emerald-400/10 border-emerald-400/30">PUZZLE / CASUAL</span>
               <h3>Chain Fever</h3>
               <p data-i18n="chainDesc">Aynı renkteki blokları patlatarak ilerlediğin sürükleyici bir bulmaca.</p>
+              <div class="game-meta">
+                <span class="gm-chip" lang="en">Android</span>
+                <span class="gm-chip gm-pegi" lang="en"><svg viewBox="0 0 20 24" aria-hidden="true"><rect width="20" height="24" rx="2.5" fill="#8bc540"/><text x="10" y="15.5" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="14" fill="#fff">3</text><rect x="1.5" y="18" width="17" height="4.5" rx="1" fill="#fff"/><text x="10" y="21.7" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-weight="700" font-size="4.2" fill="#8bc540">PEGI</text></svg>PEGI 3</span>
+              </div>
             </div>
           </div>
         </a>
@@ -717,17 +855,17 @@
         <div>
           <a href="mailto:darizxstudio@gmail.com" class="contact-link" style="--accent:#ff6363">
             <span class="cl-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></span>
-            <span><span class="cl-label">E-Mail</span><span class="cl-value cl-blur">darizxstudio@gmail.com</span></span>
+            <span><span class="cl-label" lang="en">E-Mail</span><span class="cl-value cl-blur">darizxstudio@gmail.com</span></span>
             <span class="cl-arrow">↗</span>
           </a>
           <a href="https://github.com/DariZx" target="_blank" class="contact-link" style="--accent:#63a1ff">
             <span class="cl-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg></span>
-            <span><span class="cl-label">Code</span><span class="cl-value">GitHub</span></span>
+            <span><span class="cl-label" lang="en">Code</span><span class="cl-value">GitHub</span></span>
             <span class="cl-arrow">↗</span>
           </a>
           <a href="https://www.linkedin.com/in/mustafa-durmu%C5%9F-818921320" target="_blank" class="contact-link" style="--accent:#34d399">
             <span class="cl-icon"><svg fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></span>
-            <span><span class="cl-label">Network</span><span class="cl-value">LinkedIn</span></span>
+            <span><span class="cl-label" lang="en">Network</span><span class="cl-value">LinkedIn</span></span>
             <span class="cl-arrow">↗</span>
           </a>
         </div>
@@ -755,17 +893,19 @@
 
       let targetX = -100, targetY = -100, springX = -100, springY = -100, vx = 0, vy = 0, isMouseDown = false;
       const stiffness = 0.14, damping = 0.72;
+      let cursorRaf = 0;
+      // Yay animasyonu sadece imleç hareket ederken çalışır; durunca döngü uyur (boşta CPU harcamaz)
+      function wakeCursor() { if (!cursorRaf) cursorRaf = requestAnimationFrame(animateCursor); }
 
       window.addEventListener('mousemove', (e) => {
         targetX = e.clientX; targetY = e.clientY;
         if (dot) dot.style.transform = `translate3d(${targetX}px, ${targetY}px, 0) translate(-50%, -50%)`;
-        const dbgX = document.getElementById('dbgX'), dbgY = document.getElementById('dbgY');
-        if (dbgX && dbgY) { dbgX.innerText = targetX; dbgY.innerText = targetY; }
-      });
-      window.addEventListener('mousedown', () => { isMouseDown = true; if (ring) ring.classList.add('clicking'); });
-      window.addEventListener('mouseup', () => { isMouseDown = false; if (ring) ring.classList.remove('clicking'); });
+        wakeCursor();
+      }, { passive: true });
+      window.addEventListener('mousedown', () => { isMouseDown = true; if (ring) ring.classList.add('clicking'); wakeCursor(); });
+      window.addEventListener('mouseup', () => { isMouseDown = false; if (ring) ring.classList.remove('clicking'); wakeCursor(); });
 
-      document.querySelectorAll('a, button, .skill-row, .tag, .game-card, .hero-badge-glass, .contact-link').forEach((el) => {
+      document.querySelectorAll('a, button, .skill-row, .svc, .tag, .game-card, .hero-badge-glass, .contact-link').forEach((el) => {
         el.addEventListener('mouseenter', () => ring && ring.classList.add('hovering'));
         el.addEventListener('mouseleave', () => ring && ring.classList.remove('hovering'));
       });
@@ -774,13 +914,15 @@
         const ax = (targetX - springX) * stiffness, ay = (targetY - springY) * stiffness;
         vx = (vx + ax) * damping; vy = (vy + ay) * damping;
         springX += vx; springY += vy;
+        const settled = Math.abs(targetX - springX) < 0.05 && Math.abs(targetY - springY) < 0.05 && Math.abs(vx) < 0.05 && Math.abs(vy) < 0.05;
+        if (settled) { springX = targetX; springY = targetY; vx = vy = 0; }
         if (ring) {
           const clickScale = isMouseDown ? ' scale(0.8)' : '';
           ring.style.transform = `translate3d(${springX}px, ${springY}px, 0) translate(-50%, -50%)${clickScale}`;
         }
-        requestAnimationFrame(animateCursor);
+        cursorRaf = settled ? 0 : requestAnimationFrame(animateCursor);
       }
-      requestAnimationFrame(animateCursor);
+      wakeCursor();
     })();
 
     /* DICTIONARY (TR, EN, ES, DA) */
@@ -791,7 +933,8 @@
         heroSubtitle: "Sürükleyici mekanikler, performans optimizasyonlu gerçek zamanlı mimariler ve interaktif dijital dünyalar tasarlayan Unity Geliştiricisi & Oyun Tasarımcısı.",
         aboutEyebrow: "KREATİF VİZYON", aboutTitle: "Kodların Ötesinde",
         aboutText: "Sadece kod yazmakla kalmıyor, oyuncuları içine çeken <strong class=\"text-white font-medium\">dünyalar, mekanikler ve hikayeler</strong> tasarlıyorum. Performans optimizasyonundan detaylı bölüm tasarımlarına kadar, oyun geliştirmenin her aşamasında sanatı ve teknik altyapıyı ustalıkla harmanlıyorum.",
-        statPlayStore: "Play Store Yayınlanma", statLocLangs: "Lokalizasyon Dili", statFpsOpt: "Hedef Optimizasyon", statCleanArch: "Temiz Mimari",
+        svcEyebrow: "YAYIN & BÜYÜME", svcPublish: "Yayınlama", svcMonet: "Gelir modeli", svcAcq: "Kullanıcı edinme", svcGames: "Başarımlar & kayıtlar", svcAnalytics: "Oyuncu analizi", svcVideo: "Fragman & video",
+        statPlayStore: "Yayındaki Oyun", statLocLangs: "Lokalizasyon Dili", statDownloads: "Toplam İndirme", statYears: "Unity Deneyimi", statYearsUnit: "YIL", metaDownloads: "indirme", metaLangs: "15 dil",
         skillsEyebrow: "TEÇHİZAT DEPOSU", skillsTitle: "Teknoloji & Araçlar", projectsEyebrow: "PROJELER",
         projectsTitle: "Play Store'da Keşfet", alienDesc: "Galaksiler arası maceraya atıl ve sınırları zorla.",
         lexyDesc: "15 farklı dil desteğiyle zamana karşı yarışarak kelimeleri patlat!", chainDesc: "Aynı renkteki blokları patlatarak ilerlediğin sürükleyici bir bulmaca.",
@@ -805,8 +948,9 @@
         heroSubtitle: "Unity Developer & Game Designer crafting immersive mechanics, performance-optimized real-time architectures, and interactive digital worlds.",
         aboutEyebrow: "CREATIVE VISION", aboutTitle: "Beyond The Code",
         aboutText: "I don't just write code; I craft <strong class=\"text-white font-medium\">immersive worlds, mechanics, and stories</strong> that captivate players. From performance optimization to detailed level design, I masterfully blend art and technical infrastructure.",
-        statPlayStore: "Play Store Launch", statLocLangs: "Localization Languages", statFpsOpt: "Target Optimization", statCleanArch: "Clean Architecture",
-        skillsEyebrow: "EQUIPMENT STORE", skillsTitle: "Tech & Tools", projectsEyebrow: "PROJECTS",
+        svcEyebrow: "PUBLISHING & GROWTH", svcPublish: "Publishing", svcMonet: "Monetization", svcAcq: "User acquisition", svcGames: "Achievements & saves", svcAnalytics: "Player insights", svcVideo: "Trailers & video",
+        statPlayStore: "Published Games", statLocLangs: "Localization Languages", statDownloads: "Total Downloads", statYears: "Unity Experience", statYearsUnit: "YRS", metaDownloads: "downloads", metaLangs: "15 languages",
+        skillsEyebrow: "GEAR VAULT", skillsTitle: "Tech & Tools", projectsEyebrow: "PROJECTS",
         projectsTitle: "Discover on Play Store", alienDesc: "Embark on an intergalactic adventure and push the boundaries.",
         lexyDesc: "Race against time and pop words with 15 language options!", chainDesc: "An engaging puzzle game where you blast matching colored blocks.",
         footerRights: "© 2026 Mustafa Durmuş. All Rights Reserved.", contactText: "Contact Me",
@@ -818,22 +962,24 @@
         warpHint: "[ MANTÉN PRESIONADO PARA CYBER-WARP ]",
         heroSubtitle: "Desarrollador de Unity y Diseñador de Juegos que crea mecánicas envolventes, arquitecturas en tiempo real optimizadas para el rendimiento y mundos digitales interactivos.",
         aboutEyebrow: "VISIÓN CREATIVA", aboutTitle: "Más Allá del Código",
-        aboutText: "No solo escribo código; creo <strong class=\"text-white font-medium\">mundos envolventes, mecánicas e historias</strong> que cautivan a los jugadores. Desde la optimización del rendimiento hasta el diseño detallado de niveles.",
-        statPlayStore: "Lanzamientos Play Store", statLocLangs: "Idiomas de Localización", statFpsOpt: "Optimización Objetivo", statCleanArch: "Arquitectura Limpia",
-        skillsEyebrow: "DEPÓSITO DE EQUIPAMIENTO", skillsTitle: "Tecnología", projectsEyebrow: "PROYECTOS",
+        aboutText: "No solo escribo código; creo <strong class=\"text-white font-medium\">mundos envolventes, mecánicas e historias</strong> que cautivan a los jugadores. Desde la optimización del rendimiento hasta el diseño detallado de niveles, combino con maestría el arte y la infraestructura técnica en cada etapa del desarrollo de juegos.",
+        svcEyebrow: "PUBLICACIÓN Y CRECIMIENTO", svcPublish: "Publicación", svcMonet: "Monetización", svcAcq: "Captación de usuarios", svcGames: "Logros y guardado", svcAnalytics: "Análisis de jugadores", svcVideo: "Tráilers y vídeo",
+        statPlayStore: "Juegos Publicados", statLocLangs: "Idiomas de Localización", statDownloads: "Descargas Totales", statYears: "Experiencia en Unity", statYearsUnit: "AÑOS", metaDownloads: "descargas", metaLangs: "15 idiomas",
+        skillsEyebrow: "DEPÓSITO DE EQUIPAMIENTO", skillsTitle: "Tecnología y Herramientas", projectsEyebrow: "PROYECTOS",
         projectsTitle: "Descubre en Play Store", alienDesc: "Embárcate en una aventura intergaláctica y desafía los límites.",
-        lexyDesc: "¡Compite contra el tiempo y explota palabras con soporte en 15 idiomas!", chainDesc: "Un juego de rompecabezas adictivo donde explotas bloques.",
+        lexyDesc: "¡Compite contra el tiempo y explota palabras con soporte en 15 idiomas!", chainDesc: "Un rompecabezas envolvente en el que avanzas haciendo explotar bloques del mismo color.",
         footerRights: "© 2026 Mustafa Durmuş. Todos los derechos reservados.", contactText: "Contacto",
         contactTitle: "Construyamos algo juntos.",
         contactSub: "¿Un proyecto, una colaboración o solo quieres saludar? Escríbeme."
       },
       da: {
         navUniverse: "Univers", navVision: "Vision", navSkills: "Udstyr", navProjects: "Projekter", navContact: "Kontakt Mig",
-        warpHint: "[ HOLD FOR CYBER-WARP ]",
+        warpHint: "[ HOLD NEDE FOR CYBER-WARP ]",
         heroSubtitle: "Unity-udvikler og spildesigner, der skaber indlevende mekanikker, ydelsesoptimerede realtidsarkitekturer og interaktive digitale verdener.",
-        aboutEyebrow: "KREATIV VISION", aboutTitle: "Noget mere end kode",
-        aboutText: "Jeg skriver ikke bare kode; jeg skaber <strong class=\"text-white font-medium\">indlevende verdener, mekanikker og historier</strong>, der fanger spillere. Fra ydelsesoptimering til detaljeret banedesign.",
-        statPlayStore: "Play Store Udgivelser", statLocLangs: "Lokaliseringssprog", statFpsOpt: "Måloptimering", statCleanArch: "Ren Arkitektur",
+        aboutEyebrow: "KREATIV VISION", aboutTitle: "Ud over koden",
+        aboutText: "Jeg skriver ikke bare kode; jeg skaber <strong class=\"text-white font-medium\">indlevende verdener, mekanikker og historier</strong>, der fanger spillere. Fra ydelsesoptimering til detaljeret banedesign forener jeg kunst og teknisk infrastruktur i alle faser af spiludviklingen.",
+        svcEyebrow: "UDGIVELSE & VÆKST", svcPublish: "Udgivelse", svcMonet: "Indtjening", svcAcq: "Brugerakkvisition", svcGames: "Præstationer & gemte spil", svcAnalytics: "Spillerindsigt", svcVideo: "Trailere & video",
+        statPlayStore: "Udgivne Spil", statLocLangs: "Lokaliseringssprog", statDownloads: "Downloads i Alt", statYears: "Unity-erfaring", statYearsUnit: "ÅR", metaDownloads: "downloads", metaLangs: "15 sprog",
         skillsEyebrow: "UDSTYRSLAGER", skillsTitle: "Teknologi & Værktøjer", projectsEyebrow: "PROJEKTER",
         projectsTitle: "Oplev på Play Store", alienDesc: "Tag på et intergalaktisk eventyr og skub til grænserne.",
         lexyDesc: "Kæmp mod tiden og spræng ord med 15 sprogmuligheder!", chainDesc: "Et fængslende puslespil, hvor du sprænger matchende farvede brikker.",
@@ -944,6 +1090,8 @@
       if (isLanguageTransitioning) return;
       isLanguageTransitioning = true;
       currentLanguage = lang;
+      document.documentElement.lang = lang; // ekran okuyucular, Google ve tarayıcı çevirisi doğru dili görsün
+      saveLanguage(lang);                  // bir sonraki ziyarette aynı dille açılsın
 
       // 1. Dil butonlarının aktif durumunu güncelle
       document.querySelectorAll('.lang-opt-btn').forEach(btn => {
@@ -1015,26 +1163,46 @@
       if (e.key === 'Escape' && isMenuOpen) {
         closeLangMenu();
       }
-      const dbgKey = document.getElementById('dbgKey');
-      if (dbgKey) dbgKey.innerText = `"${e.key}"`;
-      if (e.key === 'F12' || e.key === '`') {
-        const panel = document.getElementById('debugPanel');
-        if (panel) panel.classList.toggle('hidden');
-      }
     });
+
+    /* DİL: kayıt + otomatik algılama */
+    function saveLanguage(lang) { try { localStorage.setItem('lang', lang); } catch (e) {} }
+    // Öncelik: ?lang=en adres parametresi > daha önce seçilen dil > tarayıcı dili > İngilizce
+    function detectLanguage() {
+      const ok = (l) => (l && i18nData[l]) ? l : null;
+      try { const q = ok(new URLSearchParams(location.search).get('lang')); if (q) return q; } catch (e) {}
+      try { const s = ok(localStorage.getItem('lang')); if (s) return s; } catch (e) {}
+      const prefs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
+      for (const l of prefs) { const m = ok(String(l).slice(0, 2).toLowerCase()); if (m) return m; }
+      return 'en';
+    }
+    // Açılışta animasyonsuz, anında uygula (yazılar bir an Türkçe görünüp değişmesin)
+    function applyLanguageInstant(lang) {
+      currentLanguage = lang;
+      document.documentElement.lang = lang;
+      document.querySelectorAll('.lang-opt-btn').forEach(btn => btn.classList.toggle('is-active', btn.getAttribute('data-lang') === lang));
+      const badge = document.getElementById('current-lang-text');
+      if (badge) badge.textContent = lang.toUpperCase();
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const v = i18nData[lang][el.getAttribute('data-i18n')];
+        if (v) el.innerHTML = v;
+      });
+      applyTextRollEffect(lang);
+    }
 
     // Başlangıç hazırlığı
     setupTransNodes();
-    applyTextRollEffect('tr');
+    applyLanguageInstant(detectLanguage());
 
     /* WARP CANVAS */
     const isMobileDevice = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent) || window.innerWidth < 768;
     const canvas = document.getElementById('spaceCanvas');
-    const ctx = canvas.getContext('2d');
+    // alpha:false → tarayıcı tuvali opak katman olarak birleştirir (her karede tam ekran boyandığı için görüntü aynı)
+    const ctx = canvas.getContext('2d', { alpha: false });
     const shakeWrapper = document.getElementById('shakeWrapper');
     let width, height, particles = [];
     let mouse = { x: null, y: null, radius: isMobileDevice ? 80 : 120 };
-    let isWarping = false, warpSpeed = 0;
+    let isWarping = false, warpSpeed = 0, isShaking = true; // true: ilk karede translate(0,0) bir kez yazılsın (katman yapısı eskisiyle aynı kalsın)
     let DPR = 1;
 
     /* ===================== UZAY ARKA PLANI (BULUTSU + YILDIZLAR) ===================== */
@@ -1375,21 +1543,24 @@
       // Taban disk ışığı
       ctx.save();
       ctx.scale(1, tilt);
-      const g = ctx.createRadialGradient(0, 0, R * 1.35, 0, 0, R * 4.1);
-      g.addColorStop(0, 'rgba(255,225,220,0)');
-      g.addColorStop(0.04, 'rgba(255,215,210,0.85)');
-      g.addColorStop(0.16, 'rgba(255,120,115,0.6)');
-      g.addColorStop(0.45, 'rgba(255,99,99,0.22)');
+      // İç bölge: olay ufkuna doğru sönükleşen sıcak bir parıltı (disk ile karadelik arasındaki boş halka dolsun)
+      const g = ctx.createRadialGradient(0, 0, R * 1.04, 0, 0, R * 4.1);
+      g.addColorStop(0, 'rgba(255,190,180,0)');
+      g.addColorStop(0.04, 'rgba(255,150,140,0.14)');
+      g.addColorStop(0.10, 'rgba(255,185,175,0.38)');
+      g.addColorStop(0.137, 'rgba(255,215,210,0.85)'); // eski parlak iç kenar (1.46R) aynı yerde
+      g.addColorStop(0.245, 'rgba(255,120,115,0.6)');
+      g.addColorStop(0.506, 'rgba(255,99,99,0.22)');
       g.addColorStop(1, 'rgba(120,40,45,0)');
       ctx.fillStyle = g;
-      diskRingPath(R * 1.35, R * 4.1); ctx.fill();
+      diskRingPath(R * 1.04, R * 4.1); ctx.fill();
       // Doppler parlaması: bize yaklaşan sol taraf daha parlak
       const d = ctx.createLinearGradient(-R * 4, 0, R * 4, 0);
       d.addColorStop(0, 'rgba(255,170,160,0.18)');
       d.addColorStop(0.5, 'rgba(255,99,99,0)');
       d.addColorStop(1, 'rgba(0,0,0,0)');
       ctx.fillStyle = d;
-      diskRingPath(R * 1.35, R * 4.1); ctx.fill();
+      diskRingPath(R * 1.04, R * 4.1); ctx.fill();
       ctx.restore();
 
       // Dönen gaz şeritleri
@@ -1487,10 +1658,12 @@
       initParticles();
     }
     // Mobilde adres çubuğu açılıp kapanınca boşuna yeniden çizmesin
-    let lastW = 0;
+    // Pencere sürüklenirken her olayda tüm uzayı baştan çizmesin: boyut değişimi bitince bir kez kur
+    let lastW = 0, resizeTimer = 0;
     window.addEventListener('resize', () => {
       if (isMobileDevice && window.innerWidth === lastW) return;
-      lastW = window.innerWidth; resize();
+      clearTimeout(resizeTimer);
+      resizeTimer = setTimeout(() => { lastW = window.innerWidth; resize(); }, 120);
     });
 
     if (!isMobileDevice) {
@@ -1502,7 +1675,7 @@
     }
 
     function checkWarpTarget(e) {
-      return !(e.target.closest('a') || e.target.closest('button') || e.target.closest('#langDropdown') || e.target.closest('.skill-row') || e.target.closest('.game-card') || e.target.closest('.hero-badge-glass') || e.target.closest('.contact-link') || e.target.closest('.tag'));
+      return !(e.target.closest('a') || e.target.closest('button') || e.target.closest('#langDropdown') || e.target.closest('.skill-row') || e.target.closest('.svc') || e.target.closest('.game-card') || e.target.closest('.hero-badge-glass') || e.target.closest('.contact-link') || e.target.closest('.tag'));
     }
     document.body.addEventListener('mousedown', (e) => { if (checkWarpTarget(e)) isWarping = true; });
     document.body.addEventListener('mouseup', () => isWarping = false);
@@ -1568,8 +1741,14 @@
       let numberOfParticles = Math.min(Math.floor((width * height) / density), maxParticles);
       for (let i = 0; i < numberOfParticles; i++) particles.push(new Particle());
     }
+    // 60 FPS sınırı: animasyon adımları kare başına tasarlandığı için 120/144 Hz ekranlarda 2-2.4 kat hızlı akıyor
+    // ve o kadar fazla çiziyordu. Artık her ekranda saniyede en fazla 60 kare çizilir, hız da tasarlandığı gibi kalır.
+    const FRAME_MS = 1000 / 60;
+    let nextFrameAt = 0;
     function animateParticles(t = 0) {
       requestAnimationFrame(animateParticles);
+      if (t < nextFrameAt - 1) return; // 1 ms tolerans: 60 Hz ekranda hiçbir kare atlanmasın
+      nextFrameAt = (t - nextFrameAt > FRAME_MS) ? t + FRAME_MS : nextFrameAt + FRAME_MS;
       if (isWarping) warpSpeed += (28 - warpSpeed) * 0.08; else warpSpeed += (0 - warpSpeed) * 0.1;
       par.x += (par.tx - par.x) * 0.04; par.y += (par.ty - par.y) * 0.04;
       ctx.setTransform(DPR, 0, 0, DPR, 0, 0);
@@ -1582,7 +1761,12 @@
       if (warpSpeed > 10 && shakeWrapper) {
         let shakeX = (Math.random() - 0.5) * (warpSpeed * 0.1), shakeY = (Math.random() - 0.5) * (warpSpeed * 0.1);
         shakeWrapper.style.transform = `translate(${shakeX}px, ${shakeY}px)`;
-      } else if (shakeWrapper) { shakeWrapper.style.transform = `translate(0px, 0px)`; }
+        isShaking = true;
+      } else if (shakeWrapper && isShaking) {
+        // Sadece sarsıntı bittiğinde bir kez sıfırla (eskiden her karede yazılıp stil hesabını tetikliyordu)
+        shakeWrapper.style.transform = `translate(0px, 0px)`;
+        isShaking = false;
+      }
       updateBlackHole();
       drawBlackHole();
       for (let i = 0; i < particles.length; i++) { particles[i].update(); particles[i].draw(); }
@@ -1607,6 +1791,33 @@
     nextShootAt = performance.now() + 2500;
     requestAnimationFrame(animateParticles);
 
+    /* KART VİDEOSU: data-video verilmiş kartlarda, fareyle üstüne gelince sessiz oynanış videosu.
+       Video ilk hover'a kadar hiç indirilmez; dokunmatik cihazlarda ve veri tasarrufu modunda devre dışı. */
+    (function () {
+      if (!window.matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+      if (navigator.connection && navigator.connection.saveData) return;
+      document.querySelectorAll('.game-card[data-video]').forEach(card => {
+        let video = null;
+        card.addEventListener('mouseenter', () => {
+          if (!video) {
+            video = document.createElement('video');
+            video.className = 'game-video';
+            video.muted = true; video.loop = true; video.playsInline = true; video.preload = 'auto';
+            video.setAttribute('aria-hidden', 'true');
+            video.src = card.getAttribute('data-video');
+            card.querySelector('picture').after(video);
+          }
+          const p = video.play();
+          if (p) p.then(() => { if (card.matches(':hover')) video.classList.add('is-playing'); }).catch(() => {});
+        });
+        card.addEventListener('mouseleave', () => {
+          if (!video) return;
+          video.classList.remove('is-playing');
+          setTimeout(() => { if (!card.matches(':hover')) video.pause(); }, 450); // solma bitince durdur
+        });
+      });
+    })();
+
     /* 3D TILT EFEKTİ */
     document.querySelectorAll('.game-card').forEach(card => {
       card.addEventListener('mousemove', (e) => {
@@ -1622,20 +1833,26 @@
       });
     });
 
-    /* DEBUG PANELİ FOOTER'A GELİNCE GİZLE */
-    (function () {
-      const panel = document.getElementById('debugPanel');
-      const bar = document.getElementById('footerRights') && document.getElementById('footerRights').parentElement;
-      if (!panel || !bar) return;
-      new IntersectionObserver((entries) => {
-        entries.forEach(e => panel.classList.toggle('dbg-away', e.isIntersecting));
-      }, { threshold: 0 }).observe(bar);
-    })();
+    /* İSTATİSTİK SAYAÇLARI: bölüm görününce 0'dan hedef sayıya akar (JS yoksa HTML'deki sayı görünür) */
+    const counters = document.querySelectorAll('.count[data-to]');
+    counters.forEach(el => { el.textContent = '0'; });
+    function runCounters(scope) {
+      scope.querySelectorAll('.count[data-to]').forEach((el, i) => {
+        const to = parseInt(el.getAttribute('data-to'), 10) || 0, dur = 1400, delay = i * 120;
+        const start = performance.now() + delay;
+        (function tick(now) {
+          const k = Math.min(1, Math.max(0, (now - start) / dur));
+          const e = 1 - Math.pow(1 - k, 3); // hızlı başla, yumuşak dur
+          el.textContent = Math.round(to * e);
+          if (k < 1) requestAnimationFrame(tick);
+        })(performance.now());
+      });
+    }
 
     /* SCROLL REVEAL */
     const observer = new IntersectionObserver((entries, obs) => {
       entries.forEach(entry => {
-        if (entry.isIntersecting) { entry.target.classList.add('show-reveal'); obs.unobserve(entry.target); }
+        if (entry.isIntersecting) { entry.target.classList.add('show-reveal'); runCounters(entry.target); obs.unobserve(entry.target); }
       });
     }, { root: null, rootMargin: '0px', threshold: 0.12 });
     document.querySelectorAll('.hidden-reveal').forEach(el => observer.observe(el));
